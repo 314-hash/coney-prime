@@ -16,6 +16,41 @@ const testimonials = [
     name: "Emily Rodriguez",
     role: "Marketing Director, BrightScale",
   },
+  {
+    quote: "We saw a 200% increase in customer inquiries after launching our first AI video campaign with CONEY PRIME.",
+    name: "David Park",
+    role: "Owner, Park Dental Group",
+  },
+  {
+    quote: "Their team delivered stunning video ads that perfectly captured our brand voice. Highly recommend!",
+    name: "Lisa Thompson",
+    role: "CMO, StyleHaven",
+  },
+  {
+    quote: "CONEY PRIME transformed our social media presence. We went from invisible to industry leaders in 3 months.",
+    name: "James Okafor",
+    role: "Founder, FreshBite Restaurants",
+  },
+  {
+    quote: "The speed and quality of their AI-generated ads is unmatched. We now have a constant flow of new clients.",
+    name: "Anna Müller",
+    role: "CEO, Müller Real Estate",
+  },
+  {
+    quote: "As a small business, we couldn't afford traditional video production. CONEY PRIME made it accessible and effective.",
+    name: "Carlos Rivera",
+    role: "Owner, Rivera Auto Sales",
+  },
+  {
+    quote: "Every video they create converts. Our ad spend ROI improved by 4x since partnering with CONEY PRIME.",
+    name: "Priya Sharma",
+    role: "VP Marketing, CloudSync",
+  },
+  {
+    quote: "Professional, creative, and results-driven. CONEY PRIME is the best investment we've made for our marketing.",
+    name: "Michael Wright",
+    role: "Director, Wright Financial",
+  },
 ];
 
 const TestimonialsSection = () => {
@@ -30,7 +65,7 @@ const TestimonialsSection = () => {
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
-          {testimonials.map((t, i) => (
+          {testimonials.map((t) => (
             <div
               key={t.name}
               className="p-8 rounded-2xl border border-border bg-card hover:gold-border transition-all duration-500"

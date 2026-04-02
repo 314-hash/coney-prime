@@ -50,7 +50,7 @@ const plans = [
       "Monthly: 5 videos (1 min) + 4 videos (8 sec)",
       "Full brand integration",
       "All platforms supported",
-      "Microsoft email included",
+      
       "Delivery within 5 business days",
       "Revisions included",
       "Logo design included",
