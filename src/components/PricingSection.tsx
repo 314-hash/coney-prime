@@ -30,7 +30,7 @@ const plans = [
   },
   {
     name: "Growth",
-    price: "$1,500",
+    price: "$1,999",
     period: "/month",
     description: "For growing businesses ready to scale their video marketing.",
     features: [
