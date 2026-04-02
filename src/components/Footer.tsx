@@ -7,6 +7,7 @@ const Footer = () => {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
             <span className="text-2xl font-display font-bold gold-text">CONEY PRIME</span>
+            <p className="text-xs tracking-widest text-muted-foreground uppercase mt-1">Global Ads. Global Reach.</p>
             <p className="text-muted-foreground text-sm mt-4 leading-relaxed">
               AI-powered video marketing that helps businesses scale faster.
             </p>
