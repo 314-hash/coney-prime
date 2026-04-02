@@ -7,7 +7,7 @@ const freeTier = {
   period: "",
   description: "Try us out with a free AI video ad — no commitment needed.",
   features: [
-    "1 AI Video Ad (8 seconds)",
+    "1 AI Video Ad",
     "CONEY PRIME logo watermark in video",
     "Social media optimized format",
   ],
