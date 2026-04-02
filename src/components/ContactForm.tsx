@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Send, MessageCircle } from "lucide-react";
+import { Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const ContactForm = () => {
@@ -48,22 +48,6 @@ const ContactForm = () => {
               Ready to transform your marketing with AI video ads? Get in touch and let's discuss how we can help your business grow.
             </p>
 
-            <div className="mt-8 space-y-4">
-              <a
-                href="https://wa.me/1234567890"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 p-4 rounded-xl border border-border bg-card hover:gold-border transition-all duration-300"
-              >
-                <div className="w-10 h-10 rounded-lg gold-gradient flex items-center justify-center">
-                  <MessageCircle size={20} className="text-primary-foreground" />
-                </div>
-                <div>
-                  <div className="font-semibold text-sm">Chat on WhatsApp</div>
-                  <div className="text-xs text-muted-foreground">Get instant support</div>
-                </div>
-              </a>
-            </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">

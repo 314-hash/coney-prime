@@ -3,10 +3,10 @@ import { Play } from "lucide-react";
 const portfolioItems = [
   { title: "E-Commerce Brand Launch", category: "AI Video Ad", duration: "30s" },
   { title: "Restaurant Promo", category: "Social Media", duration: "15s" },
-  { title: "SaaS Product Demo", category: "AI Video Ad", duration: "45s" },
+  { title: "Bank Promo", category: "AI Video Ad", duration: "45s" },
   { title: "Real Estate Showcase", category: "AI Video Ad", duration: "60s" },
   { title: "Fitness Brand Story", category: "Social Media", duration: "8s" },
-  { title: "Tech Startup Intro", category: "AI Video Ad", duration: "30s" },
+  { title: "Car Dealer", category: "AI Video Ad", duration: "30s" },
 ];
 
 const PortfolioSection = () => {

@@ -23,7 +23,6 @@ const plans = [
       "5 AI Video Ads (8 seconds each)",
       "Social media optimized formats",
       "Basic brand customization",
-      "Microsoft email included",
       "Delivery within 5 business days",
     ],
     popular: false,
@@ -51,7 +50,7 @@ const plans = [
       "Monthly: 5 videos (1 min) + 4 videos (8 sec)",
       "Full brand integration",
       "All platforms supported",
-      "Microsoft email included",
+      
       "Delivery within 5 business days",
       "Revisions included",
       "Logo design included",
