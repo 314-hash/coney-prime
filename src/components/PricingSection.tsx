@@ -7,7 +7,7 @@ const freeTier = {
   period: "",
   description: "Try us out with a free AI video ad — no commitment needed.",
   features: [
-    "1 AI Video Ad (8 seconds)",
+    "1 AI Video Ad",
     "CONEY PRIME logo watermark in video",
     "Social media optimized format",
   ],
@@ -30,7 +30,7 @@ const plans = [
   },
   {
     name: "Growth",
-    price: "$1,500",
+    price: "$1,999",
     period: "/month",
     description: "For growing businesses ready to scale their video marketing.",
     features: [
@@ -44,7 +44,7 @@ const plans = [
   },
   {
     name: "Pro",
-    price: "$15,000",
+    price: "$21,000",
     period: "/year",
     description: "Best value for businesses committed to consistent growth.",
     features: [
@@ -52,12 +52,12 @@ const plans = [
       "Full brand integration",
       "All platforms supported",
       "Microsoft email included",
-      "Delivery within 4 business days",
+      "Delivery within 5 business days",
       "Revisions included",
       "Logo design included",
     ],
     popular: false,
-    savings: "Save vs monthly billing",
+    savings: "Save 2,988 vs monthly billing",
   },
 ];
 
@@ -155,9 +155,9 @@ const PricingSection = () => {
 
         {/* Corporate Tier */}
         <div className="mt-12 rounded-2xl p-8 border border-border bg-card text-center max-w-2xl mx-auto">
-          <h3 className="text-2xl font-display font-bold">Corporate / Enterprise</h3>
+          <h3 className="text-2xl font-display font-bold">Corporate / Enterprise / We create any volume video ads according to your needs.</h3>
           <p className="text-muted-foreground text-sm mt-2">
-            Custom video marketing solutions for large organizations with dedicated support.
+            Custom video ads for large organizations with dedicated support.
           </p>
           <div className="mt-6 mb-8">
             <span className="text-3xl font-display font-bold gold-text">Contact for Pricing</span>

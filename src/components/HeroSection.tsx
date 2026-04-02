@@ -28,8 +28,8 @@ const HeroSection = () => {
           That Convert
         </h1>
 
-        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 opacity-0 animate-fade-up" style={{ animationDelay: "0.3s" }}>
-          We create powerful AI video ads and marketing systems that help businesses grow, attract clients, and increase revenue.
+        <p className="text-lg max-w-2xl mx-auto mb-10 opacity-0 animate-fade-up sm:text-2xl font-bold text-inherit" style={{ animationDelay: "0.3s" }}>
+          We create high-performing powerful AI video ads with humor that grab attention, engage audiences, and deliver maximum ROI. We help businesses grow, attract clients, and increase revenue.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center opacity-0 animate-fade-up" style={{ animationDelay: "0.4s" }}>

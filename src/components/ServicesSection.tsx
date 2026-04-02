@@ -29,7 +29,7 @@ const ServicesSection = () => {
             <span className="gold-text">Dominate</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
-            From AI video ads to full brand identity, we provide the tools your business needs to scale.
+            From AI video ads to full brand identity, we help your business to scale.
           </p>
         </div>
 
