@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Send, MessageCircle } from "lucide-react";
+import { Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const ContactForm = () => {
