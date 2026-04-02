@@ -21,8 +21,8 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           <Link to="/" className="flex items-center gap-2">
             <div className="flex flex-col">
-              <span className="text-2xl font-display font-bold gold-text leading-tight">CONEY PRIME</span>
-              <span className="text-[10px] tracking-widest text-muted-foreground uppercase">Global Ads. Global Reach.</span>
+              <span className="font-display font-bold gold-text leading-tight text-6xl">CONEY PRIME</span>
+              <span className="tracking-widest text-muted-foreground uppercase text-[10px] font-medium">Global Ads. Global Reach.</span>
             </div>
           </Link>
 
