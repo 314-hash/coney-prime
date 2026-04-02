@@ -81,7 +81,7 @@ const PricingSection = () => {
               )}
 
               {plan.savings && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-green-600 px-4 py-1 rounded-full text-xs font-semibold text-foreground">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 gold-gradient px-4 py-1 rounded-full text-xs font-semibold text-primary-foreground">
                   {plan.savings}
                 </div>
               )}
