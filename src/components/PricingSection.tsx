@@ -44,7 +44,7 @@ const plans = [
   },
   {
     name: "Pro",
-    price: "$15,000",
+    price: "$21,000",
     period: "/year",
     description: "Best value for businesses committed to consistent growth.",
     features: [
