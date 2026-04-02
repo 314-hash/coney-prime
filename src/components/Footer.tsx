@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -35,8 +36,11 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4 font-sans text-sm">Founder Story</h4>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Coney Sørvaag is the founder of CONEY PRIME, a modern AI-driven marketing agency built on vision, resilience, and purpose. As a mother of three, her journey began with a deep commitment to creating a better life for her family. Through dedication and continuous learning, she developed a system that helps businesses scale through AI-powered video marketing. Today, CONEY PRIME is a growth partner for businesses ready to elevate their brand and increase revenue.
+              Coney Sørvaag is the founder of CONEY PRIME, a modern AI-driven marketing agency built on vision, resilience, and purpose.
             </p>
+            <Link to="/founder" className="inline-flex items-center gap-1 text-sm text-primary hover:underline mt-3">
+              Read full story <ArrowRight size={14} />
+            </Link>
           </div>
           <div>
             <h4 className="font-semibold mb-4 font-sans text-sm">Contact</h4>
