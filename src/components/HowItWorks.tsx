@@ -30,6 +30,9 @@ const HowItWorks = () => {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-4">
             Simple. Fast. <span className="gold-text">Effective.</span>
           </h2>
+          <p className="text-muted-foreground max-w-3xl mx-auto mt-6 text-lg leading-relaxed">
+            We create high-converting AI video ads for your business every month. You post them on your social media or use them for ads to attract more clients. It's the fastest way to grow without spending hours creating content.
+          </p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 relative">
