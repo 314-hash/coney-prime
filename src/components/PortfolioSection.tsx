@@ -19,7 +19,7 @@ const PortfolioSection = () => {
             Our <span className="gold-text">Work</span> Speaks
           </h2>
           <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
-            See how we've helped businesses transform their marketing with AI video ads.
+            We help businesses transform their marketing with AI video ads.
           </p>
         </div>
 

@@ -155,9 +155,9 @@ const PricingSection = () => {
 
         {/* Corporate Tier */}
         <div className="mt-12 rounded-2xl p-8 border border-border bg-card text-center max-w-2xl mx-auto">
-          <h3 className="text-2xl font-display font-bold">Corporate / Enterprise</h3>
+          <h3 className="text-2xl font-display font-bold">Corporate / Enterprise / We create any volume video ads according to your needs.</h3>
           <p className="text-muted-foreground text-sm mt-2">
-            Custom video marketing solutions for large organizations with dedicated support.
+            Custom video ads for large organizations with dedicated support.
           </p>
           <div className="mt-6 mb-8">
             <span className="text-3xl font-display font-bold gold-text">Contact for Pricing</span>
