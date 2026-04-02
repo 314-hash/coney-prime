@@ -57,7 +57,7 @@ const plans = [
       "Logo design included",
     ],
     popular: false,
-    savings: "Save vs monthly billing",
+    savings: "Save 2,988 vs monthly billing",
   },
 ];
 
