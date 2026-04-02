@@ -1,0 +1,56 @@
+import { MessageSquare, Wand2, TrendingUp } from "lucide-react";
+
+const steps = [
+  {
+    icon: MessageSquare,
+    step: "01",
+    title: "Contact Us",
+    description: "Reach out and tell us about your business goals and marketing needs.",
+  },
+  {
+    icon: Wand2,
+    step: "02",
+    title: "We Create AI Video Ads",
+    description: "Our team crafts high-converting AI video ads tailored to your brand.",
+  },
+  {
+    icon: TrendingUp,
+    step: "03",
+    title: "Grow & Generate Revenue",
+    description: "Deploy your videos and watch your business scale with measurable results.",
+  },
+];
+
+const HowItWorks = () => {
+  return (
+    <section className="section-padding bg-card/50">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <span className="text-primary text-sm font-semibold tracking-wider uppercase">How It Works</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-4">
+            Simple. Fast. <span className="gold-text">Effective.</span>
+          </h2>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8 relative">
+          <div className="hidden md:block absolute top-24 left-1/4 right-1/4 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+
+          {steps.map((step, i) => (
+            <div key={step.step} className="text-center relative">
+              <div className="w-20 h-20 rounded-full gold-gradient flex items-center justify-center mx-auto mb-6 relative">
+                <step.icon size={32} className="text-primary-foreground" />
+                <span className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-background border-2 border-primary flex items-center justify-center text-xs font-bold text-primary">
+                  {step.step}
+                </span>
+              </div>
+              <h3 className="text-xl font-display font-bold mb-3">{step.title}</h3>
+              <p className="text-muted-foreground max-w-xs mx-auto">{step.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default HowItWorks;
