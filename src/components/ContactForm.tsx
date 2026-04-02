@@ -5,9 +5,17 @@ import { useToast } from "@/hooks/use-toast";
 const ContactForm = () => {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
-    name: "",
+    fullName: "",
     email: "",
+    role: "",
     businessType: "",
+    website: "",
+    runningAds: "",
+    adSuccess: "",
+    monthlyAdSpend: "",
+    monthlyRevenue: "",
+    interestedInCall: "",
+    howDidYouHear: "",
     message: "",
   });
 
@@ -17,8 +25,14 @@ const ContactForm = () => {
       title: "Message Sent!",
       description: "We'll get back to you within 24 hours.",
     });
-    setFormData({ name: "", email: "", businessType: "", message: "" });
+    setFormData({
+      fullName: "", email: "", role: "", businessType: "", website: "",
+      runningAds: "", adSuccess: "", monthlyAdSpend: "", monthlyRevenue: "",
+      interestedInCall: "", howDidYouHear: "", message: "",
+    });
   };
+
+  const inputClass = "w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-foreground";
 
   return (
     <section id="contact" className="section-padding">
@@ -52,59 +66,112 @@ const ContactForm = () => {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label className="text-sm font-medium mb-2 block">Name</label>
-              <input
-                type="text"
-                required
-                maxLength={100}
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-foreground"
-                placeholder="Your name"
-              />
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label className="text-sm font-medium mb-2 block">Full Name</label>
+                <input type="text" required maxLength={100} value={formData.fullName}
+                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                  className={inputClass} placeholder="Your full name" />
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-2 block">Email</label>
+                <input type="email" required maxLength={255} value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className={inputClass} placeholder="your@email.com" />
+              </div>
             </div>
-            <div>
-              <label className="text-sm font-medium mb-2 block">Email</label>
-              <input
-                type="email"
-                required
-                maxLength={255}
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-foreground"
-                placeholder="your@email.com"
-              />
+
+            <div className="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label className="text-sm font-medium mb-2 block">Role in the Company</label>
+                <input type="text" required maxLength={100} value={formData.role}
+                  onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                  className={inputClass} placeholder="e.g. CEO, Marketing Manager" />
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-2 block">Business Type</label>
+                <input type="text" required maxLength={100} value={formData.businessType}
+                  onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
+                  className={inputClass} placeholder="e.g. E-commerce, SaaS, Real Estate" />
+              </div>
             </div>
+
             <div>
-              <label className="text-sm font-medium mb-2 block">Business Type</label>
-              <input
-                type="text"
-                required
-                maxLength={100}
-                value={formData.businessType}
-                onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-foreground"
-                placeholder="e.g. E-commerce, SaaS, Real Estate"
-              />
+              <label className="text-sm font-medium mb-2 block">Website</label>
+              <input type="url" maxLength={255} value={formData.website}
+                onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                className={inputClass} placeholder="https://yourwebsite.com" />
             </div>
+
+            <div>
+              <label className="text-sm font-medium mb-2 block">Are you running ads?</label>
+              <select value={formData.runningAds}
+                onChange={(e) => setFormData({ ...formData, runningAds: e.target.value })}
+                className={inputClass} required>
+                <option value="">Select an option</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="text-sm font-medium mb-2 block">Please tell us about how successful it has been</label>
+              <textarea maxLength={500} rows={3} value={formData.adSuccess}
+                onChange={(e) => setFormData({ ...formData, adSuccess: e.target.value })}
+                className={`${inputClass} resize-none`} placeholder="Describe your ad performance so far..." />
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label className="text-sm font-medium mb-2 block">Current Monthly Ad Spend</label>
+                <input type="text" maxLength={50} value={formData.monthlyAdSpend}
+                  onChange={(e) => setFormData({ ...formData, monthlyAdSpend: e.target.value })}
+                  className={inputClass} placeholder="e.g. $500, $5,000" />
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-2 block">Current Monthly Revenue</label>
+                <input type="text" maxLength={50} value={formData.monthlyRevenue}
+                  onChange={(e) => setFormData({ ...formData, monthlyRevenue: e.target.value })}
+                  className={inputClass} placeholder="e.g. $10,000, $100,000" />
+              </div>
+            </div>
+
+            <div>
+              <label className="text-sm font-medium mb-2 block">Would you be interested in jumping on a call?</label>
+              <select value={formData.interestedInCall}
+                onChange={(e) => setFormData({ ...formData, interestedInCall: e.target.value })}
+                className={inputClass} required>
+                <option value="">Select an option</option>
+                <option value="yes">Yes, I'd love to!</option>
+                <option value="maybe">Maybe, send me more info first</option>
+                <option value="no">No, just email for now</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="text-sm font-medium mb-2 block">How did you hear about us?</label>
+              <select value={formData.howDidYouHear}
+                onChange={(e) => setFormData({ ...formData, howDidYouHear: e.target.value })}
+                className={inputClass} required>
+                <option value="">Select an option</option>
+                <option value="social-media">Social Media</option>
+                <option value="google">Google Search</option>
+                <option value="referral">Referral</option>
+                <option value="youtube">YouTube</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
             <div>
               <label className="text-sm font-medium mb-2 block">Message</label>
-              <textarea
-                required
-                maxLength={1000}
-                rows={4}
-                value={formData.message}
+              <textarea required maxLength={1000} rows={4} value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-foreground resize-none"
-                placeholder="Tell us about your project..."
-              />
+                className={`${inputClass} resize-none`} placeholder="Tell us about your project..." />
             </div>
-            <button
-              type="submit"
-              className="w-full gold-gradient text-primary-foreground py-4 rounded-lg font-semibold transition-transform duration-200 hover:scale-[1.02] flex items-center justify-center gap-2"
-            >
+
+            <button type="submit"
+              className="w-full gold-gradient text-primary-foreground py-4 rounded-lg font-semibold transition-transform duration-200 hover:scale-[1.02] flex items-center justify-center gap-2">
               Send Message <Send size={18} />
             </button>
           </form>
