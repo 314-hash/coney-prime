@@ -37,7 +37,6 @@ const plans = [
       "5 AI Video Ads (up to 50 seconds)",
       "Advanced brand customization",
       "All social media platforms",
-      "Microsoft email included",
       "Delivery within 5 business days",
       "Revisions included",
     ],
