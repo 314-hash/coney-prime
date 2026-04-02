@@ -8,6 +8,7 @@ import Services from "./pages/Services";
 import Portfolio from "./pages/Portfolio";
 import Pricing from "./pages/Pricing";
 import About from "./pages/About";
+import Founder from "./pages/Founder";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
