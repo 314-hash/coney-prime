@@ -52,7 +52,7 @@ const plans = [
       "Full brand integration",
       "All platforms supported",
       "Microsoft email included",
-      "Delivery within 4 business days",
+      "Delivery within 5 business days",
       "Revisions included",
       "Logo design included",
     ],
