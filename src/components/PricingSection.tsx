@@ -54,7 +54,7 @@ const plans = [
       
       "Delivery within 5 business days",
       "Revisions included",
-      "Logo design included",
+      
     ],
     popular: false,
     savings: "Save 2,988 vs monthly billing",
