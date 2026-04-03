@@ -47,7 +47,7 @@ const plans = [
     period: "/year",
     description: "Best value for businesses committed to consistent growth.",
     features: [
-      "Monthly: 5 videos (1 min) + 4 videos (8 sec)",
+      "Monthly: From 30secs 5 videos  + 4 videos (8 sec)",
       "Full brand integration",
       "All platforms supported",
       
