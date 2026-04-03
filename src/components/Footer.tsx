@@ -46,6 +46,16 @@ const Footer = () => {
             <h4 className="font-semibold mb-4 font-sans text-sm">Contact</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>hello@coneyprime.com</li>
+              <li>
+                <a href="https://www.linkedin.com/company/coneyprime" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href="https://www.youtube.com/@coneyprime" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                  YouTube
+                </a>
+              </li>
             </ul>
           </div>
         </div>
