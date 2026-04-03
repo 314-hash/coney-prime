@@ -49,7 +49,7 @@ const plans = [
     features: [
       "Monthly: From 30secs 5 videos  + 4 videos (8 sec)",
       "AI Clone/Spokesmodel",
-      "Full brand integration",
+      
       "All platforms supported",
       
       "Delivery within 5 business days",
