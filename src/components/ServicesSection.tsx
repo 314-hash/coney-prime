@@ -7,11 +7,6 @@ const services = [
     description: "Professional AI-generated video ads from 8 to 60+ seconds, optimized for social media platforms to maximize engagement and conversions.",
   },
   {
-    icon: Palette,
-    title: "Logo Design",
-    description: "Premium logo design that captures your brand identity and positions your business as a market leader in your industry.",
-  },
-  {
     icon: Share2,
     title: "Social Media Content",
     description: "Scroll-stopping social media content creation designed to grow your audience, boost engagement, and drive sales.",
