@@ -71,28 +71,32 @@
 
 @layer utilities {
   .gold-gradient {
-    background: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 80% 65%));
+    background: linear-gradient(135deg, hsl(240 70% 50%), hsl(270 80% 60%));
   }
 
   .gold-text {
-    background: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 80% 65%));
+    background: linear-gradient(135deg, hsl(240 70% 55%), hsl(280 80% 65%));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .gold-border {
-    border-color: hsl(43 74% 49% / 0.3);
+    border-color: hsl(250 70% 58% / 0.3);
   }
 
   .glass {
-    background: hsl(0 0% 8% / 0.8);
+    background: hsl(230 25% 10% / 0.85);
     backdrop-filter: blur(20px);
-    border: 1px solid hsl(0 0% 100% / 0.05);
+    border: 1px solid hsl(250 70% 58% / 0.08);
   }
 
   .gold-glow {
-    box-shadow: 0 0 30px hsl(43 74% 49% / 0.15);
+    box-shadow: 0 0 30px hsl(190 90% 50% / 0.15);
+  }
+
+  .cyan-glow {
+    box-shadow: 0 0 30px hsl(190 90% 50% / 0.2), 0 0 60px hsl(190 90% 50% / 0.1);
   }
 
   .section-padding {
