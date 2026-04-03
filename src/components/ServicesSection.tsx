@@ -1,4 +1,4 @@
-import { Video, Palette, Share2 } from "lucide-react";
+import { Video, Share2 } from "lucide-react";
 
 const services = [
   {
