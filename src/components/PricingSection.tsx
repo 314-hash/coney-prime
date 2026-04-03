@@ -48,6 +48,7 @@ const plans = [
     description: "Best value for businesses committed to consistent growth.",
     features: [
       "Monthly: From 30secs 5 videos  + 4 videos (8 sec)",
+      "AI Clone/Spokesmodel",
       "Full brand integration",
       "All platforms supported",
       

@@ -7,6 +7,7 @@ const portfolioItems = [
   { title: "Real Estate Showcase", category: "AI Video Ad", duration: "60s" },
   { title: "Fitness Brand Story", category: "Social Media", duration: "8s" },
   { title: "Car Dealer", category: "AI Video Ad", duration: "30s" },
+  { title: "AI Clone/Spokesmodel", category: "AI Video Ad", duration: "30s" },
 ];
 
 const PortfolioSection = () => {
