@@ -33,6 +33,7 @@ const App = () => (
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <MusicToggle />
         </BrowserRouter>
       </TooltipProvider>
     </ThemeProvider>
