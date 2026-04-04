@@ -59,7 +59,7 @@ const HeroSection = () => {
   }, [fadeInContent, fadeOutContent]);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
+    <section className="relative min-h-screen flex items-end justify-center overflow-hidden bg-background">
       {/* Video Background */}
       {videoSupported ? (
         <video
@@ -75,32 +75,32 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-accent/10" />
       )}
 
-      {/* Subtle overlay for text readability */}
+      {/* Bottom gradient overlay for text readability */}
       <div
-        className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background/80 transition-opacity duration-1000"
+        className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent transition-opacity duration-1000"
         style={{ opacity: showContent ? 1 : 0 }}
       />
 
-      {/* Hero Content */}
+      {/* Hero Content - pinned to bottom */}
       <div
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20 transition-all duration-1000 ease-out"
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-12 sm:pb-16 transition-all duration-1000 ease-out"
         style={{
           opacity: showContent ? 1 : 0,
-          transform: showContent ? "translateY(0)" : "translateY(20px)",
+          transform: showContent ? "translateY(0)" : "translateY(30px)",
         }}
       >
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 mb-8">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 mb-6">
           <Play size={14} className="text-accent fill-accent" />
           <span className="text-sm text-muted-foreground">AI-Powered Video Marketing</span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-4">
           Scale Your Business with{" "}
           <span className="gold-text">AI Video Ads</span>{" "}
           That Convert
         </h1>
 
-        <p className="text-lg max-w-2xl mx-auto mb-10 sm:text-2xl font-bold text-foreground">
+        <p className="text-base max-w-2xl mx-auto mb-8 sm:text-xl font-bold text-foreground">
           We create high-performing powerful AI video ads with humor that grab attention, engage audiences, and deliver maximum ROI.
         </p>
 
@@ -119,7 +119,7 @@ const HeroSection = () => {
           </Link>
         </div>
 
-        <div className="mt-16 grid grid-cols-3 gap-8 max-w-md mx-auto">
+        <div className="mt-10 grid grid-cols-3 gap-8 max-w-md mx-auto">
           {[
             { value: "500+", label: "Videos Created" },
             { value: "98%", label: "Client Satisfaction" },
