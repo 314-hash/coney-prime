@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto">
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10">
           <div>
-            <img src={logo} alt="CONEY PRIME" className="h-12 w-auto mb-4" />
+            <img src={logo} alt="CONEY PRIME" className="h-12 w-auto mb-4" width={48} height={48} />
             <p className="text-muted-foreground text-sm mt-4 leading-relaxed">
               AI-powered video marketing that helps businesses scale faster.
             </p>
