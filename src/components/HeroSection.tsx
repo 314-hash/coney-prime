@@ -64,7 +64,7 @@ const HeroSection = () => {
           preload="auto"
           className="absolute inset-0 w-full h-full object-cover"
         >
-          <source src="/hero-video.mp3" type="video/mp4" />
+          <source src="/hero-video.mp4" type="video/mp4" />
         </video>
       ) : (
         <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-accent/10" />
