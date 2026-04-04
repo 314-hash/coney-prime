@@ -1,11 +1,19 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Play, Volume2, VolumeX } from "lucide-react";
+import {
+  getBackgroundAudio,
+  initBackgroundMusic,
+  pauseBackgroundMusic,
+  resumeBackgroundMusic,
+} from "@/hooks/useBackgroundMusic";
 
 const HeroSection = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [showContent, setShowContent] = useState(false);
   const [videoSupported, setVideoSupported] = useState(true);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [userInteracted, setUserInteracted] = useState(false);
   const fadeTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
 
   const fadeInContent = useCallback(() => {
@@ -16,23 +24,51 @@ const HeroSection = () => {
     setShowContent(false);
   }, []);
 
+  // Start music on first user interaction
+  const handleUserInteraction = useCallback(() => {
+    if (userInteracted) return;
+    setUserInteracted(true);
+    initBackgroundMusic();
+    setMusicPlaying(true);
+  }, [userInteracted]);
+
+  // Toggle music
+  const toggleMusic = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    const audio = getBackgroundAudio();
+    if (audio.paused) {
+      audio.play().catch(() => {});
+      setMusicPlaying(true);
+    } else {
+      audio.pause();
+      setMusicPlaying(false);
+    }
+  }, []);
+
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
     const handleEnded = () => {
+      // Video ended → resume music, show content
+      resumeBackgroundMusic();
+      if (userInteracted) setMusicPlaying(true);
       fadeInContent();
-      // Fade out before restart after 3 seconds of showing
       fadeTimeoutRef.current = setTimeout(() => {
         fadeOutContent();
         setTimeout(() => {
+          // Pause music when video restarts
+          pauseBackgroundMusic();
+          if (userInteracted) setMusicPlaying(false);
           video.play().catch(() => {});
         }, 1000);
       }, 3000);
     };
 
     const handlePlay = () => {
-      // On subsequent plays, content is already hidden
+      // Pause music while video plays
+      pauseBackgroundMusic();
+      if (userInteracted) setMusicPlaying(false);
     };
 
     const handleError = () => {
@@ -44,7 +80,6 @@ const HeroSection = () => {
     video.addEventListener("play", handlePlay);
     video.addEventListener("error", handleError);
 
-    // Try autoplay
     video.play().catch(() => {
       setVideoSupported(false);
       setShowContent(true);
@@ -56,10 +91,13 @@ const HeroSection = () => {
       video.removeEventListener("error", handleError);
       if (fadeTimeoutRef.current) clearTimeout(fadeTimeoutRef.current);
     };
-  }, [fadeInContent, fadeOutContent]);
+  }, [fadeInContent, fadeOutContent, userInteracted]);
 
   return (
-    <section className="relative min-h-screen flex items-end justify-center overflow-hidden bg-background">
+    <section
+      className="relative min-h-screen flex items-end justify-center overflow-hidden bg-background"
+      onClick={handleUserInteraction}
+    >
       {/* Video Background */}
       {videoSupported ? (
         <video
@@ -80,6 +118,17 @@ const HeroSection = () => {
         className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent transition-opacity duration-1000"
         style={{ opacity: showContent ? 1 : 0 }}
       />
+
+      {/* Music toggle button */}
+      {userInteracted && (
+        <button
+          onClick={toggleMusic}
+          className="absolute top-6 right-6 z-20 p-3 rounded-full bg-background/60 backdrop-blur-sm border border-accent/20 text-foreground hover:bg-background/80 transition-all duration-300"
+          aria-label={musicPlaying ? "Mute music" : "Unmute music"}
+        >
+          {musicPlaying ? <Volume2 size={20} /> : <VolumeX size={20} />}
+        </button>
+      )}
 
       {/* Hero Content - pinned to bottom */}
       <div
