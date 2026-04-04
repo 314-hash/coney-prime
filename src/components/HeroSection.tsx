@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Play } from "lucide-react";
-import { pauseForVideo, resumeAfterVideo } from "@/hooks/useBackgroundMusic";
+
 
 const HeroSection = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -17,20 +17,17 @@ const HeroSection = () => {
     if (!video) return;
 
     const handleEnded = () => {
-      resumeAfterVideo();
       fadeInContent();
       fadeTimeoutRef.current = setTimeout(() => {
         fadeOutContent();
         setTimeout(() => {
-          pauseForVideo();
           video.play().catch(() => {});
         }, 1000);
       }, 3000);
     };
 
-    const handlePlay = () => {
-      pauseForVideo();
-    };
+    const handlePlay = () => {};
+
 
     const handleError = () => {
       setVideoSupported(false);
