@@ -7,22 +7,22 @@
 @layer base {
   :root {
     --background: 0 0% 98%;
-    --foreground: 0 0% 10%;
+    --foreground: 150 30% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
+    --card-foreground: 150 30% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
+    --popover-foreground: 150 30% 12%;
 
-    --primary: 43 74% 49%;
+    --primary: 150 40% 22%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 93%;
-    --secondary-foreground: 0 0% 15%;
+    --secondary: 45 10% 93%;
+    --secondary-foreground: 150 30% 15%;
 
-    --muted: 0 0% 90%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 45 5% 90%;
+    --muted-foreground: 150 10% 45%;
 
     --accent: 43 74% 49%;
     --accent-foreground: 0 0% 100%;
@@ -30,24 +30,67 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 88%;
-    --input: 0 0% 88%;
-    --ring: 43 74% 49%;
+    --border: 45 10% 88%;
+    --input: 45 10% 88%;
+    --ring: 150 40% 22%;
 
     --radius: 0.5rem;
 
     --gold: 43 74% 49%;
-    --gold-light: 43 80% 65%;
+    --gold-light: 43 80% 60%;
     --gold-dark: 43 70% 35%;
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 0 0% 10%;
-    --sidebar-primary: 43 74% 49%;
+    --sidebar-foreground: 150 30% 12%;
+    --sidebar-primary: 150 40% 22%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 93%;
-    --sidebar-accent-foreground: 0 0% 10%;
-    --sidebar-border: 0 0% 88%;
-    --sidebar-ring: 43 74% 49%;
+    --sidebar-accent: 45 10% 93%;
+    --sidebar-accent-foreground: 150 30% 12%;
+    --sidebar-border: 45 10% 88%;
+    --sidebar-ring: 150 40% 22%;
+  }
+
+  .dark {
+    --background: 150 20% 8%;
+    --foreground: 45 20% 92%;
+
+    --card: 150 18% 11%;
+    --card-foreground: 45 20% 92%;
+
+    --popover: 150 18% 11%;
+    --popover-foreground: 45 20% 92%;
+
+    --primary: 150 35% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 150 15% 16%;
+    --secondary-foreground: 45 20% 85%;
+
+    --muted: 150 12% 18%;
+    --muted-foreground: 45 10% 55%;
+
+    --accent: 43 74% 49%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 12% 18%;
+    --input: 150 12% 18%;
+    --ring: 150 35% 35%;
+
+    --gold: 43 74% 49%;
+    --gold-light: 43 80% 60%;
+    --gold-dark: 43 70% 40%;
+
+    --sidebar-background: 150 18% 11%;
+    --sidebar-foreground: 45 20% 92%;
+    --sidebar-primary: 150 35% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 150 15% 16%;
+    --sidebar-accent-foreground: 45 20% 92%;
+    --sidebar-border: 150 12% 18%;
+    --sidebar-ring: 150 35% 35%;
   }
 }
 
@@ -67,11 +110,11 @@
 
 @layer utilities {
   .gold-gradient {
-    background: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 80% 65%));
+    background: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 80% 60%));
   }
 
   .gold-text {
-    background: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 80% 65%));
+    background: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 80% 60%));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -82,9 +125,9 @@
   }
 
   .glass {
-    background: hsl(0 0% 100% / 0.85);
+    background: hsl(var(--background) / 0.85);
     backdrop-filter: blur(20px);
-    border: 1px solid hsl(0 0% 0% / 0.08);
+    border: 1px solid hsl(var(--border));
   }
 
   .gold-glow {
