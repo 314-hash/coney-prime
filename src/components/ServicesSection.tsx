@@ -1,4 +1,5 @@
 import { Video, Share2 } from "lucide-react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const services = [
   {
@@ -14,10 +15,13 @@ const services = [
 ];
 
 const ServicesSection = () => {
+  const { ref: headerRef, visible: headerVisible } = useScrollReveal();
+  const { ref: gridRef, visible: gridVisible } = useScrollReveal(0.1);
+
   return (
-    <section id="services" className="section-padding">
+    <section id="services" className="section-padding relative z-10">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+        <div ref={headerRef} className={`text-center mb-16 reveal ${headerVisible ? "visible" : ""}`}>
           <span className="text-primary text-sm font-semibold tracking-wider uppercase">Our Services</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-4">
             Everything You Need to{" "}
@@ -28,12 +32,11 @@ const ServicesSection = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {services.map((service, i) => (
+        <div ref={gridRef} className={`grid md:grid-cols-3 gap-8 stagger-children ${gridVisible ? "visible" : ""}`}>
+          {services.map((service) => (
             <div
               key={service.title}
-              className="group p-8 rounded-2xl border border-border bg-card hover:gold-border hover:gold-glow transition-all duration-500"
-              style={{ animationDelay: `${i * 0.15}s` }}
+              className="group p-8 rounded-2xl border border-border bg-card hover:gold-border hover:gold-glow card-hover transition-all duration-500"
             >
               <div className="w-14 h-14 rounded-xl gold-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                 <service.icon size={24} className="text-primary-foreground" />

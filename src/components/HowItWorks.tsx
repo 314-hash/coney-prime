@@ -1,4 +1,5 @@
 import { MessageSquare, Wand2, TrendingUp } from "lucide-react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const steps = [
   {
@@ -22,10 +23,13 @@ const steps = [
 ];
 
 const HowItWorks = () => {
+  const { ref: headerRef, visible: headerVisible } = useScrollReveal();
+  const { ref: gridRef, visible: gridVisible } = useScrollReveal(0.1);
+
   return (
-    <section className="section-padding bg-card/50">
+    <section className="section-padding bg-card/50 relative z-10">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+        <div ref={headerRef} className={`text-center mb-16 reveal ${headerVisible ? "visible" : ""}`}>
           <span className="text-primary text-sm font-semibold tracking-wider uppercase">How It Works</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-4">
             Simple. Fast. <span className="gold-text">Effective.</span>
@@ -35,12 +39,12 @@ const HowItWorks = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 relative">
+        <div ref={gridRef} className={`grid md:grid-cols-3 gap-8 relative stagger-children ${gridVisible ? "visible" : ""}`}>
           <div className="hidden md:block absolute top-24 left-1/4 right-1/4 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
 
-          {steps.map((step, i) => (
+          {steps.map((step) => (
             <div key={step.step} className="text-center relative">
-              <div className="w-20 h-20 rounded-full gold-gradient flex items-center justify-center mx-auto mb-6 relative">
+              <div className="w-20 h-20 rounded-full gold-gradient flex items-center justify-center mx-auto mb-6 relative group-hover:scale-110 transition-transform duration-300">
                 <step.icon size={32} className="text-primary-foreground" />
                 <span className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-background border-2 border-primary flex items-center justify-center text-xs font-bold text-primary">
                   {step.step}

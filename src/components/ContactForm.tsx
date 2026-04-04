@@ -1,30 +1,21 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const ContactForm = () => {
   const { toast } = useToast();
+  const { ref: leftRef, visible: leftVisible } = useScrollReveal();
+  const { ref: rightRef, visible: rightVisible } = useScrollReveal(0.1);
   const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    role: "",
-    businessType: "",
-    website: "",
-    runningAds: "",
-    adSuccess: "",
-    monthlyAdSpend: "",
-    monthlyRevenue: "",
-    interestedInCall: "",
-    howDidYouHear: "",
-    message: "",
+    fullName: "", email: "", role: "", businessType: "", website: "",
+    runningAds: "", adSuccess: "", monthlyAdSpend: "", monthlyRevenue: "",
+    interestedInCall: "", howDidYouHear: "", message: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
-    });
+    toast({ title: "Message Sent!", description: "We'll get back to you within 24 hours." });
     setFormData({
       fullName: "", email: "", role: "", businessType: "", website: "",
       runningAds: "", adSuccess: "", monthlyAdSpend: "", monthlyRevenue: "",
@@ -35,10 +26,10 @@ const ContactForm = () => {
   const inputClass = "w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-foreground";
 
   return (
-    <section id="contact" className="section-padding">
+    <section id="contact" className="section-padding relative z-10">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16">
-          <div>
+          <div ref={leftRef} className={`reveal-left ${leftVisible ? "visible" : ""}`}>
             <span className="text-primary text-sm font-semibold tracking-wider uppercase">Contact Us</span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-4">
               Let's Build Something{" "}
@@ -47,10 +38,9 @@ const ContactForm = () => {
             <p className="text-muted-foreground mt-6 leading-relaxed">
               Ready to transform your marketing with AI video ads? Get in touch and let's discuss how we can help your business grow.
             </p>
-
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form ref={rightRef} onSubmit={handleSubmit} className={`space-y-5 reveal-right ${rightVisible ? "visible" : ""}`}>
             <div className="grid sm:grid-cols-2 gap-5">
               <div>
                 <label className="text-sm font-medium mb-2 block">Full Name</label>
@@ -90,8 +80,7 @@ const ContactForm = () => {
 
             <div>
               <label className="text-sm font-medium mb-2 block">Are you running ads?</label>
-              <select value={formData.runningAds}
-                onChange={(e) => setFormData({ ...formData, runningAds: e.target.value })}
+              <select value={formData.runningAds} onChange={(e) => setFormData({ ...formData, runningAds: e.target.value })}
                 className={inputClass} required>
                 <option value="">Select an option</option>
                 <option value="yes">Yes</option>
@@ -123,8 +112,7 @@ const ContactForm = () => {
 
             <div>
               <label className="text-sm font-medium mb-2 block">Would you be interested in jumping on a call?</label>
-              <select value={formData.interestedInCall}
-                onChange={(e) => setFormData({ ...formData, interestedInCall: e.target.value })}
+              <select value={formData.interestedInCall} onChange={(e) => setFormData({ ...formData, interestedInCall: e.target.value })}
                 className={inputClass} required>
                 <option value="">Select an option</option>
                 <option value="yes">Yes, I'd love to!</option>
@@ -135,8 +123,7 @@ const ContactForm = () => {
 
             <div>
               <label className="text-sm font-medium mb-2 block">How did you hear about us?</label>
-              <select value={formData.howDidYouHear}
-                onChange={(e) => setFormData({ ...formData, howDidYouHear: e.target.value })}
+              <select value={formData.howDidYouHear} onChange={(e) => setFormData({ ...formData, howDidYouHear: e.target.value })}
                 className={inputClass} required>
                 <option value="">Select an option</option>
                 <option value="social-media">Social Media</option>

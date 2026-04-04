@@ -1,6 +1,7 @@
 import { useRef, useState, useCallback } from "react";
 import { Play, Pause } from "lucide-react";
 import { pauseForVideo, resumeAfterVideo } from "@/hooks/useBackgroundMusic";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const portfolioItems = [
   { title: "E-Commerce Brand Launch", category: "AI Video Ad", duration: "30s", video: "" },
@@ -19,16 +20,12 @@ const PortfolioCard = ({ item }: { item: typeof portfolioItems[0] }) => {
   const handlePlay = useCallback(() => {
     const video = videoRef.current;
     if (!video || !item.video) return;
-
     if (playing) {
       video.pause();
       resumeAfterVideo();
       setPlaying(false);
     } else {
-      // Pause all other videos on the page
-      document.querySelectorAll("video").forEach((v) => {
-        if (v !== video) v.pause();
-      });
+      document.querySelectorAll("video").forEach((v) => { if (v !== video) v.pause(); });
       pauseForVideo();
       video.play().catch(() => {});
       setPlaying(true);
@@ -42,26 +39,16 @@ const PortfolioCard = ({ item }: { item: typeof portfolioItems[0] }) => {
 
   return (
     <div
-      className="group relative aspect-video rounded-xl overflow-hidden border border-border bg-secondary cursor-pointer hover:gold-border transition-all duration-500"
+      className="group relative aspect-video rounded-xl overflow-hidden border border-border bg-secondary cursor-pointer hover:gold-border card-hover transition-all duration-500"
       onClick={handlePlay}
     >
       {item.video && (
-        <video
-          ref={videoRef}
-          src={item.video}
-          className="absolute inset-0 w-full h-full object-cover"
-          playsInline
-          onEnded={handleEnded}
-        />
+        <video ref={videoRef} src={item.video} className="absolute inset-0 w-full h-full object-cover" playsInline onEnded={handleEnded} />
       )}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-background/80" />
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <div className="w-14 h-14 rounded-full gold-gradient flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300">
-          {playing ? (
-            <Pause size={24} className="text-primary-foreground" />
-          ) : (
-            <Play size={24} className="text-primary-foreground ml-1" />
-          )}
+          {playing ? <Pause size={24} className="text-primary-foreground" /> : <Play size={24} className="text-primary-foreground ml-1" />}
         </div>
         <h3 className="font-display font-bold text-lg">{item.title}</h3>
         <div className="flex items-center gap-2 mt-2">
@@ -74,10 +61,13 @@ const PortfolioCard = ({ item }: { item: typeof portfolioItems[0] }) => {
 };
 
 const PortfolioSection = () => {
+  const { ref: headerRef, visible: headerVisible } = useScrollReveal();
+  const { ref: gridRef, visible: gridVisible } = useScrollReveal(0.05);
+
   return (
-    <section id="portfolio" className="section-padding bg-card/50">
+    <section id="portfolio" className="section-padding bg-card/50 relative z-10">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+        <div ref={headerRef} className={`text-center mb-16 reveal ${headerVisible ? "visible" : ""}`}>
           <span className="text-primary text-sm font-semibold tracking-wider uppercase">Portfolio</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-4">
             Our <span className="gold-text">Work</span> Speaks
@@ -87,7 +77,7 @@ const PortfolioSection = () => {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div ref={gridRef} className={`grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children ${gridVisible ? "visible" : ""}`}>
           {portfolioItems.map((item) => (
             <PortfolioCard key={item.title} item={item} />
           ))}
