@@ -1,5 +1,8 @@
+import { createContext, useContext } from "react";
+
 let audioInstance: HTMLAudioElement | null = null;
-let isInitialized = false;
+let initialized = false;
+let manuallyMuted = false;
 
 export function getBackgroundAudio(): HTMLAudioElement {
   if (!audioInstance) {
@@ -11,18 +14,42 @@ export function getBackgroundAudio(): HTMLAudioElement {
 }
 
 export function initBackgroundMusic() {
-  if (isInitialized) return;
-  isInitialized = true;
+  if (initialized) return;
+  initialized = true;
+  manuallyMuted = false;
   const audio = getBackgroundAudio();
   audio.play().catch(() => {});
 }
 
-export function pauseBackgroundMusic() {
-  audioInstance?.pause();
+export function pauseForVideo() {
+  if (audioInstance && !audioInstance.paused) {
+    audioInstance.pause();
+  }
 }
 
-export function resumeBackgroundMusic() {
-  if (isInitialized && audioInstance) {
+export function resumeAfterVideo() {
+  if (initialized && !manuallyMuted && audioInstance) {
     audioInstance.play().catch(() => {});
   }
+}
+
+export function toggleMute(): boolean {
+  const audio = getBackgroundAudio();
+  if (audio.paused) {
+    manuallyMuted = false;
+    audio.play().catch(() => {});
+    return true;
+  } else {
+    manuallyMuted = true;
+    audio.pause();
+    return false;
+  }
+}
+
+export function isInitialized() {
+  return initialized;
+}
+
+export function isMuted() {
+  return manuallyMuted;
 }
