@@ -1,38 +1,110 @@
+import { useRef, useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Play } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          src={heroBg}
-          alt="AI Video Production"
-          width={1920}
-          height={1080}
-          className="w-full h-full object-cover opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background" />
-      </div>
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [showContent, setShowContent] = useState(false);
+  const [videoSupported, setVideoSupported] = useState(true);
+  const fadeTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 mb-8 opacity-0 animate-fade-up" style={{ animationDelay: "0.1s" }}>
+  const fadeInContent = useCallback(() => {
+    setShowContent(true);
+  }, []);
+
+  const fadeOutContent = useCallback(() => {
+    setShowContent(false);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const handleEnded = () => {
+      fadeInContent();
+      // Fade out before restart after 3 seconds of showing
+      fadeTimeoutRef.current = setTimeout(() => {
+        fadeOutContent();
+        setTimeout(() => {
+          video.play().catch(() => {});
+        }, 1000);
+      }, 3000);
+    };
+
+    const handlePlay = () => {
+      // On subsequent plays, content is already hidden
+    };
+
+    const handleError = () => {
+      setVideoSupported(false);
+      setShowContent(true);
+    };
+
+    video.addEventListener("ended", handleEnded);
+    video.addEventListener("play", handlePlay);
+    video.addEventListener("error", handleError);
+
+    // Try autoplay
+    video.play().catch(() => {
+      setVideoSupported(false);
+      setShowContent(true);
+    });
+
+    return () => {
+      video.removeEventListener("ended", handleEnded);
+      video.removeEventListener("play", handlePlay);
+      video.removeEventListener("error", handleError);
+      if (fadeTimeoutRef.current) clearTimeout(fadeTimeoutRef.current);
+    };
+  }, [fadeInContent, fadeOutContent]);
+
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
+      {/* Video Background */}
+      {videoSupported ? (
+        <video
+          ref={videoRef}
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="/hero-video.mp4" type="video/mp4" />
+        </video>
+      ) : (
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-accent/10" />
+      )}
+
+      {/* Subtle overlay for text readability */}
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background/80 transition-opacity duration-1000"
+        style={{ opacity: showContent ? 1 : 0 }}
+      />
+
+      {/* Hero Content */}
+      <div
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20 transition-all duration-1000 ease-out"
+        style={{
+          opacity: showContent ? 1 : 0,
+          transform: showContent ? "translateY(0)" : "translateY(20px)",
+        }}
+      >
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 mb-8">
           <Play size={14} className="text-accent fill-accent" />
           <span className="text-sm text-muted-foreground">AI-Powered Video Marketing</span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6 opacity-0 animate-fade-up" style={{ animationDelay: "0.2s" }}>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6">
           Scale Your Business with{" "}
           <span className="gold-text">AI Video Ads</span>{" "}
           That Convert
         </h1>
 
-        <p className="text-lg max-w-2xl mx-auto mb-10 opacity-0 animate-fade-up sm:text-2xl font-bold text-inherit" style={{ animationDelay: "0.3s" }}>
-          We create high-performing powerful AI video ads with humor that grab attention, engage audiences, and deliver maximum ROI. We help businesses grow, attract clients, and increase revenue.
+        <p className="text-lg max-w-2xl mx-auto mb-10 sm:text-2xl font-bold text-foreground">
+          We create high-performing powerful AI video ads with humor that grab attention, engage audiences, and deliver maximum ROI.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center opacity-0 animate-fade-up" style={{ animationDelay: "0.4s" }}>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             to="/pricing"
             className="gold-gradient text-accent-foreground px-8 py-4 rounded-lg text-lg font-semibold transition-transform duration-200 hover:scale-105 inline-flex items-center justify-center gap-2"
@@ -41,13 +113,13 @@ const HeroSection = () => {
           </Link>
           <Link
             to="/contact"
-            className="bg-primary/10 border border-primary/30 text-foreground px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-200 hover:bg-primary/20 hover:border-primary/50 inline-flex items-center justify-center"
+            className="bg-[hsl(340_20%_92%)] border border-[hsl(340_30%_80%/0.4)] text-foreground px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-200 hover:bg-[hsl(340_22%_88%)] hover:border-[hsl(340_30%_70%/0.5)] inline-flex items-center justify-center"
           >
             Book a Free Consultation
           </Link>
         </div>
 
-        <div className="mt-16 grid grid-cols-3 gap-8 max-w-md mx-auto opacity-0 animate-fade-up" style={{ animationDelay: "0.5s" }}>
+        <div className="mt-16 grid grid-cols-3 gap-8 max-w-md mx-auto">
           {[
             { value: "500+", label: "Videos Created" },
             { value: "98%", label: "Client Satisfaction" },
