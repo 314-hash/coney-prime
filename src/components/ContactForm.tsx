@@ -40,7 +40,7 @@ const ContactForm = () => {
             </p>
           </div>
 
-          <form ref={rightRef} onSubmit={handleSubmit} className={`space-y-5 reveal-right ${rightVisible ? "visible" : ""}`}>
+          <form ref={rightRef as React.RefObject<HTMLFormElement>} onSubmit={handleSubmit} className={`space-y-5 reveal-right ${rightVisible ? "visible" : ""}`}>
             <div className="grid sm:grid-cols-2 gap-5">
               <div>
                 <label className="text-sm font-medium mb-2 block">Full Name</label>
