@@ -17,20 +17,17 @@ const HeroSection = () => {
     if (!video) return;
 
     const handleEnded = () => {
-      resumeAfterVideo();
       fadeInContent();
       fadeTimeoutRef.current = setTimeout(() => {
         fadeOutContent();
         setTimeout(() => {
-          pauseForVideo();
           video.play().catch(() => {});
         }, 1000);
       }, 3000);
     };
 
-    const handlePlay = () => {
-      pauseForVideo();
-    };
+    const handlePlay = () => {};
+
 
     const handleError = () => {
       setVideoSupported(false);
