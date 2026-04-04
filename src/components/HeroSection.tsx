@@ -1,74 +1,35 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Play, Volume2, VolumeX } from "lucide-react";
-import {
-  getBackgroundAudio,
-  initBackgroundMusic,
-  pauseBackgroundMusic,
-  resumeBackgroundMusic,
-} from "@/hooks/useBackgroundMusic";
+import { ArrowRight, Play } from "lucide-react";
+import { pauseForVideo, resumeAfterVideo } from "@/hooks/useBackgroundMusic";
 
 const HeroSection = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [showContent, setShowContent] = useState(false);
   const [videoSupported, setVideoSupported] = useState(true);
-  const [musicPlaying, setMusicPlaying] = useState(false);
-  const [userInteracted, setUserInteracted] = useState(false);
   const fadeTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
 
-  const fadeInContent = useCallback(() => {
-    setShowContent(true);
-  }, []);
-
-  const fadeOutContent = useCallback(() => {
-    setShowContent(false);
-  }, []);
-
-  // Start music on first user interaction
-  const handleUserInteraction = useCallback(() => {
-    if (userInteracted) return;
-    setUserInteracted(true);
-    initBackgroundMusic();
-    setMusicPlaying(true);
-  }, [userInteracted]);
-
-  // Toggle music
-  const toggleMusic = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
-    const audio = getBackgroundAudio();
-    if (audio.paused) {
-      audio.play().catch(() => {});
-      setMusicPlaying(true);
-    } else {
-      audio.pause();
-      setMusicPlaying(false);
-    }
-  }, []);
+  const fadeInContent = useCallback(() => setShowContent(true), []);
+  const fadeOutContent = useCallback(() => setShowContent(false), []);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
     const handleEnded = () => {
-      // Video ended → resume music, show content
-      resumeBackgroundMusic();
-      if (userInteracted) setMusicPlaying(true);
+      resumeAfterVideo();
       fadeInContent();
       fadeTimeoutRef.current = setTimeout(() => {
         fadeOutContent();
         setTimeout(() => {
-          // Pause music when video restarts
-          pauseBackgroundMusic();
-          if (userInteracted) setMusicPlaying(false);
+          pauseForVideo();
           video.play().catch(() => {});
         }, 1000);
       }, 3000);
     };
 
     const handlePlay = () => {
-      // Pause music while video plays
-      pauseBackgroundMusic();
-      if (userInteracted) setMusicPlaying(false);
+      pauseForVideo();
     };
 
     const handleError = () => {
@@ -91,14 +52,10 @@ const HeroSection = () => {
       video.removeEventListener("error", handleError);
       if (fadeTimeoutRef.current) clearTimeout(fadeTimeoutRef.current);
     };
-  }, [fadeInContent, fadeOutContent, userInteracted]);
+  }, [fadeInContent, fadeOutContent]);
 
   return (
-    <section
-      className="relative min-h-screen flex items-end justify-center overflow-hidden bg-background"
-      onClick={handleUserInteraction}
-    >
-      {/* Video Background */}
+    <section className="relative min-h-screen flex items-end justify-center overflow-hidden bg-background">
       {videoSupported ? (
         <video
           ref={videoRef}
@@ -107,30 +64,17 @@ const HeroSection = () => {
           preload="auto"
           className="absolute inset-0 w-full h-full object-cover"
         >
-          <source src="/hero-video.mp4" type="video/mp4" />
+          <source src="/hero-video.mp3" type="video/mp4" />
         </video>
       ) : (
         <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-accent/10" />
       )}
 
-      {/* Bottom gradient overlay for text readability */}
       <div
         className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent transition-opacity duration-1000"
         style={{ opacity: showContent ? 1 : 0 }}
       />
 
-      {/* Music toggle button */}
-      {userInteracted && (
-        <button
-          onClick={toggleMusic}
-          className="absolute top-6 right-6 z-20 p-3 rounded-full bg-background/60 backdrop-blur-sm border border-accent/20 text-foreground hover:bg-background/80 transition-all duration-300"
-          aria-label={musicPlaying ? "Mute music" : "Unmute music"}
-        >
-          {musicPlaying ? <Volume2 size={20} /> : <VolumeX size={20} />}
-        </button>
-      )}
-
-      {/* Hero Content - pinned to bottom */}
       <div
         className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-12 sm:pb-16 transition-all duration-1000 ease-out"
         style={{

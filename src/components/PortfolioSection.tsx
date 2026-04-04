@@ -1,14 +1,77 @@
-import { Play } from "lucide-react";
+import { useRef, useState, useCallback } from "react";
+import { Play, Pause } from "lucide-react";
+import { pauseForVideo, resumeAfterVideo } from "@/hooks/useBackgroundMusic";
 
 const portfolioItems = [
-  { title: "E-Commerce Brand Launch", category: "AI Video Ad", duration: "30s" },
-  { title: "Restaurant Promo", category: "Social Media", duration: "15s" },
-  { title: "Bank Promo", category: "AI Video Ad", duration: "45s" },
-  { title: "Real Estate Showcase", category: "AI Video Ad", duration: "60s" },
-  { title: "Fitness Brand Story", category: "Social Media", duration: "8s" },
-  { title: "Car Dealer", category: "AI Video Ad", duration: "30s" },
-  { title: "AI Clone/Spokesmodel", category: "AI Video Ad", duration: "30s" },
+  { title: "E-Commerce Brand Launch", category: "AI Video Ad", duration: "30s", video: "" },
+  { title: "Restaurant Promo", category: "Social Media", duration: "15s", video: "" },
+  { title: "Bank Promo", category: "AI Video Ad", duration: "45s", video: "" },
+  { title: "Real Estate Showcase", category: "AI Video Ad", duration: "60s", video: "" },
+  { title: "Fitness Brand Story", category: "Social Media", duration: "8s", video: "" },
+  { title: "Car Dealer", category: "AI Video Ad", duration: "30s", video: "" },
+  { title: "AI Clone/Spokesmodel", category: "AI Video Ad", duration: "30s", video: "" },
 ];
+
+const PortfolioCard = ({ item }: { item: typeof portfolioItems[0] }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  const handlePlay = useCallback(() => {
+    const video = videoRef.current;
+    if (!video || !item.video) return;
+
+    if (playing) {
+      video.pause();
+      resumeAfterVideo();
+      setPlaying(false);
+    } else {
+      // Pause all other videos on the page
+      document.querySelectorAll("video").forEach((v) => {
+        if (v !== video) v.pause();
+      });
+      pauseForVideo();
+      video.play().catch(() => {});
+      setPlaying(true);
+    }
+  }, [playing, item.video]);
+
+  const handleEnded = useCallback(() => {
+    setPlaying(false);
+    resumeAfterVideo();
+  }, []);
+
+  return (
+    <div
+      className="group relative aspect-video rounded-xl overflow-hidden border border-border bg-secondary cursor-pointer hover:gold-border transition-all duration-500"
+      onClick={handlePlay}
+    >
+      {item.video && (
+        <video
+          ref={videoRef}
+          src={item.video}
+          className="absolute inset-0 w-full h-full object-cover"
+          playsInline
+          onEnded={handleEnded}
+        />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-background/80" />
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <div className="w-14 h-14 rounded-full gold-gradient flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300">
+          {playing ? (
+            <Pause size={24} className="text-primary-foreground" />
+          ) : (
+            <Play size={24} className="text-primary-foreground ml-1" />
+          )}
+        </div>
+        <h3 className="font-display font-bold text-lg">{item.title}</h3>
+        <div className="flex items-center gap-2 mt-2">
+          <span className="text-xs text-primary font-medium">{item.category}</span>
+          <span className="text-xs text-muted-foreground">• {item.duration}</span>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const PortfolioSection = () => {
   return (
@@ -25,23 +88,8 @@ const PortfolioSection = () => {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {portfolioItems.map((item, i) => (
-            <div
-              key={item.title}
-              className="group relative aspect-video rounded-xl overflow-hidden border border-border bg-secondary cursor-pointer hover:gold-border transition-all duration-500"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-background/80" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <div className="w-14 h-14 rounded-full gold-gradient flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300">
-                  <Play size={24} className="text-primary-foreground ml-1" />
-                </div>
-                <h3 className="font-display font-bold text-lg">{item.title}</h3>
-                <div className="flex items-center gap-2 mt-2">
-                  <span className="text-xs text-primary font-medium">{item.category}</span>
-                  <span className="text-xs text-muted-foreground">• {item.duration}</span>
-                </div>
-              </div>
-            </div>
+          {portfolioItems.map((item) => (
+            <PortfolioCard key={item.title} item={item} />
           ))}
         </div>
       </div>

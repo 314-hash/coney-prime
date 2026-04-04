@@ -12,6 +12,7 @@ import About from "./pages/About";
 import Founder from "./pages/Founder";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import MusicToggle from "./components/MusicToggle";
 
 const queryClient = new QueryClient();
 
