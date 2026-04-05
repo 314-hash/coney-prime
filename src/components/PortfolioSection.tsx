@@ -56,7 +56,6 @@ const PortfolioCard = ({ item }: { item: typeof portfolioItems[0] }) => {
           <h3 className="font-display font-bold text-lg text-white text-center drop-shadow-lg">{item.title}</h3>
           <div className="flex items-center gap-2 mt-2">
             <span className="text-xs font-semibold gold-text drop-shadow-md">{item.category}</span>
-            <span className="text-xs text-white/80 font-medium drop-shadow-md">• {item.duration}</span>
           </div>
         </div>
       )}
