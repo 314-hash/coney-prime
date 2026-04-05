@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import founderImg from "@/assets/founder.png";
 
 const Founder = () => (
   <div className="min-h-screen bg-background">
@@ -8,6 +9,11 @@ const Founder = () => (
       <section className="section-padding">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
+            <img
+              src={founderImg}
+              alt="Coney Sørvaag - Founder of CONEY PRIME"
+              className="w-40 h-40 rounded-full object-cover mx-auto mb-6 border-4 border-primary/30 shadow-lg"
+            />
             <span className="text-primary text-sm font-semibold tracking-wider uppercase">Our Story</span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-4">
               Founder <span className="gold-text">Story</span>
