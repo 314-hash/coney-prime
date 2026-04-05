@@ -27,12 +27,14 @@
     <script type="module" src="/src/main.tsx"></script>
     <style>
       iframe[src*="chatbase"] {
-        max-height: 500px !important;
-        max-width: 350px !important;
+        max-height: 420px !important;
+        max-width: 320px !important;
+        bottom: 16px !important;
+        right: 16px !important;
       }
     </style>
     <script>
-      window.chatbaseConfig = { chatbotId: "Ybdj38V97bEA-h7570zfy", chatbotHeight: "500px", chatbotWidth: "350px" };
+      window.chatbaseConfig = { chatbotId: "Ybdj38V97bEA-h7570zfy", chatbotHeight: "420px", chatbotWidth: "320px" };
       (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="Ybdj38V97bEA-h7570zfy";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
     </script>
   </body>
