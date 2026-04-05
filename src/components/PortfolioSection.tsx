@@ -78,7 +78,7 @@ const PortfolioSection = () => {
           </p>
         </div>
 
-        <div ref={gridRef} className={`grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children ${gridVisible ? "visible" : ""}`}>
+        <div ref={gridRef} className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 stagger-children ${gridVisible ? "visible" : ""}`}>
           {portfolioItems.map((item) => (
             <PortfolioCard key={item.title} item={item} />
           ))}
