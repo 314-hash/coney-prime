@@ -4,14 +4,14 @@ import { pauseForVideo, resumeAfterVideo } from "@/hooks/useBackgroundMusic";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const portfolioItems = [
-  { title: "E-Commerce Brand Launch", category: "AI Video Ad", duration: "30s", video: "/videos/ecommerce-brand.mp4" },
-  { title: "Restaurant Promo", category: "Social Media", duration: "15s", video: "/videos/restaurant-promo.mp4" },
-  { title: "Bank Promo", category: "AI Video Ad", duration: "45s", video: "/videos/bank-promo.mp4" },
-  { title: "Real Estate Showcase", category: "AI Video Ad", duration: "60s", video: "/videos/real-estate.mp4" },
-  { title: "Fitness Brand Story", category: "Social Media", duration: "8s", video: "/videos/fitness-brand.mp4" },
-  { title: "Car Dealer", category: "AI Video Ad", duration: "30s", video: "/videos/car-dealer.mp4" },
-  { title: "AI Clone/Spokesmodel", category: "AI Video Ad", duration: "30s", video: "/videos/ai-clone.mp4" },
-  { title: "Healthcare / Clinic Promo", category: "AI Video Ad", duration: "30s", video: "" },
+  { title: "E-Commerce Brand Launch", category: "AI Video Ad", video: "/videos/ecommerce-brand.mp4" },
+  { title: "Restaurant Promo", category: "Social Media", video: "/videos/restaurant-promo.mp4" },
+  { title: "Bank Promo", category: "AI Video Ad", video: "/videos/bank-promo.mp4" },
+  { title: "Real Estate Showcase", category: "AI Video Ad", video: "/videos/real-estate.mp4" },
+  { title: "Fitness Brand Story", category: "Social Media", video: "/videos/fitness-brand.mp4" },
+  { title: "Car Dealer", category: "AI Video Ad", video: "/videos/car-dealer.mp4" },
+  { title: "AI Clone/Spokesmodel", category: "AI Video Ad", video: "/videos/ai-clone.mp4" },
+  { title: "Healthcare / Clinic Promo", category: "AI Video Ad", video: "" },
 ];
 
 const PortfolioCard = ({ item }: { item: typeof portfolioItems[0] }) => {
@@ -56,7 +56,6 @@ const PortfolioCard = ({ item }: { item: typeof portfolioItems[0] }) => {
           <h3 className="font-display font-bold text-lg text-white text-center drop-shadow-lg">{item.title}</h3>
           <div className="flex items-center gap-2 mt-2">
             <span className="text-xs font-semibold gold-text drop-shadow-md">{item.category}</span>
-            <span className="text-xs text-white/80 font-medium drop-shadow-md">• {item.duration}</span>
           </div>
         </div>
       )}
