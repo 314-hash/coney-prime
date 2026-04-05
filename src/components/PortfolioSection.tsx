@@ -10,7 +10,7 @@ const portfolioItems = [
   { title: "Real Estate Showcase", category: "AI Video Ad", duration: "60s", video: "/videos/real-estate.mp4" },
   { title: "Fitness Brand Story", category: "Social Media", duration: "8s", video: "/videos/fitness-brand.mp4" },
   { title: "Car Dealer", category: "AI Video Ad", duration: "30s", video: "/videos/car-dealer.mp4" },
-  { title: "AI Clone/Spokesmodel", category: "AI Video Ad", duration: "30s", video: "" },
+  { title: "AI Clone/Spokesmodel", category: "AI Video Ad", duration: "30s", video: "/videos/ai-clone.mp4" },
   { title: "Healthcare / Clinic Promo", category: "AI Video Ad", duration: "30s", video: "" },
 ];
 
