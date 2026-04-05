@@ -11,6 +11,7 @@ const portfolioItems = [
   { title: "Fitness Brand Story", category: "Social Media", duration: "8s", video: "/videos/fitness-brand.mp4" },
   { title: "Car Dealer", category: "AI Video Ad", duration: "30s", video: "/videos/car-dealer.mp4" },
   { title: "AI Clone/Spokesmodel", category: "AI Video Ad", duration: "30s", video: "" },
+  { title: "Healthcare / Clinic Promo", category: "AI Video Ad", duration: "30s", video: "" },
 ];
 
 const PortfolioCard = ({ item }: { item: typeof portfolioItems[0] }) => {
