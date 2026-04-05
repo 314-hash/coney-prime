@@ -1,4 +1,4 @@
-import { Video, Share2 } from "lucide-react";
+import { Video, Share2, Music } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const services = [
@@ -11,6 +11,11 @@ const services = [
     icon: Share2,
     title: "Social Media Content",
     description: "Scroll-stopping social media content creation designed to grow your audience, boost engagement, and drive sales.",
+  },
+  {
+    icon: Music,
+    title: "Music Jingles",
+    description: "Custom AI-generated music jingles for your brand or product that stick in your audience's mind and elevate your marketing campaigns.",
   },
 ];
 
