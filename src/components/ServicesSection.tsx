@@ -2,6 +2,7 @@ import { Video, Share2, Music } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import aiVideoAdsImg from "@/assets/ai-video-ads.png";
 import socialMediaImg from "@/assets/social-media-content.png";
+import musicJinglesImg from "@/assets/music-jingles.png";
 
 const services = [
   {
@@ -20,6 +21,7 @@ const services = [
     icon: Music,
     title: "Music Jingles",
     description: "Custom AI-generated music jingles for your brand or product that stick in your audience's mind and elevate your marketing campaigns.",
+    image: musicJinglesImg,
   },
 ];
 
