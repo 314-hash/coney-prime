@@ -1,4 +1,4 @@
-import { Video, Share2 } from "lucide-react";
+import { Video, Share2, Music } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const services = [
