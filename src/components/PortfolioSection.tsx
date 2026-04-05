@@ -46,17 +46,19 @@ const PortfolioCard = ({ item }: { item: typeof portfolioItems[0] }) => {
       {item.video && (
         <video ref={videoRef} src={item.video} className="absolute inset-0 w-full h-full object-cover" playsInline onEnded={handleEnded} />
       )}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-background/80" />
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <div className="w-14 h-14 rounded-full gold-gradient flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300">
-          {playing ? <Pause size={24} className="text-primary-foreground" /> : <Play size={24} className="text-primary-foreground ml-1" />}
+      {!playing && <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-background/80" />}
+      {!playing && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <div className="w-14 h-14 rounded-full gold-gradient flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300">
+            <Play size={24} className="text-primary-foreground ml-1" />
+          </div>
+          <h3 className="font-display font-bold text-lg">{item.title}</h3>
+          <div className="flex items-center gap-2 mt-2">
+            <span className="text-xs text-primary font-medium">{item.category}</span>
+            <span className="text-xs text-muted-foreground">• {item.duration}</span>
+          </div>
         </div>
-        <h3 className="font-display font-bold text-lg">{item.title}</h3>
-        <div className="flex items-center gap-2 mt-2">
-          <span className="text-xs text-primary font-medium">{item.category}</span>
-          <span className="text-xs text-muted-foreground">• {item.duration}</span>
-        </div>
-      </div>
+      )}
     </div>
   );
 };
