@@ -1,11 +1,13 @@
 import { Video, Share2, Music } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import aiVideoAdsImg from "@/assets/ai-video-ads.png";
 
 const services = [
   {
     icon: Video,
     title: "AI Video Ads",
     description: "Professional AI-generated video ads from 8 to 60+ seconds, optimized for social media platforms to maximize engagement and conversions.",
+    image: aiVideoAdsImg,
   },
   {
     icon: Share2,
@@ -41,11 +43,15 @@ const ServicesSection = () => {
           {services.map((service) => (
             <div
               key={service.title}
-              className="group p-8 rounded-2xl border border-border bg-card hover:gold-border hover:gold-glow card-hover transition-all duration-500"
+              className="group p-8 rounded-2xl border border-border bg-card hover:gold-border hover:gold-glow card-hover transition-all duration-500 flex flex-col"
             >
-              <div className="w-14 h-14 rounded-xl gold-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                <service.icon size={24} className="text-primary-foreground" />
-              </div>
+              {"image" in service && service.image ? (
+                <img src={service.image} alt={service.title} className="w-full rounded-xl mb-6 object-cover" />
+              ) : (
+                <div className="w-14 h-14 rounded-xl gold-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <service.icon size={24} className="text-primary-foreground" />
+                </div>
+              )}
               <h3 className="text-xl font-display font-bold mb-3">{service.title}</h3>
               <p className="text-muted-foreground leading-relaxed">{service.description}</p>
             </div>
