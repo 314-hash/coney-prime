@@ -39,7 +39,8 @@ const PortfolioCard = ({ item }: { item: typeof portfolioItems[0] }) => {
 
   return (
     <div
-      className="group relative aspect-video rounded-xl overflow-hidden border border-border bg-secondary cursor-pointer hover:gold-border card-hover transition-all duration-500"
+      className="group relative rounded-xl overflow-hidden border border-border bg-secondary cursor-pointer hover:gold-border card-hover transition-all duration-500 max-w-[220px] mx-auto w-full"
+      style={{ aspectRatio: "9/16" }}
       onClick={handlePlay}
     >
       {item.video && (
@@ -77,7 +78,7 @@ const PortfolioSection = () => {
           </p>
         </div>
 
-        <div ref={gridRef} className={`grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children ${gridVisible ? "visible" : ""}`}>
+        <div ref={gridRef} className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 stagger-children ${gridVisible ? "visible" : ""}`}>
           {portfolioItems.map((item) => (
             <PortfolioCard key={item.title} item={item} />
           ))}
