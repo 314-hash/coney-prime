@@ -39,7 +39,8 @@ const PortfolioCard = ({ item }: { item: typeof portfolioItems[0] }) => {
 
   return (
     <div
-      className="group relative aspect-video rounded-xl overflow-hidden border border-border bg-secondary cursor-pointer hover:gold-border card-hover transition-all duration-500"
+      className="group relative rounded-xl overflow-hidden border border-border bg-secondary cursor-pointer hover:gold-border card-hover transition-all duration-500 max-w-[220px] mx-auto w-full"
+      style={{ aspectRatio: "9/16" }}
       onClick={handlePlay}
     >
       {item.video && (
