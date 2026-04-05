@@ -47,16 +47,16 @@ const PortfolioCard = ({ item }: { item: typeof portfolioItems[0] }) => {
       {item.video && (
         <video ref={videoRef} src={item.video} className="absolute inset-0 w-full h-full object-cover" playsInline onEnded={handleEnded} />
       )}
-      {!playing && <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-background/80" />}
+      {!playing && <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/80" />}
       {!playing && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <div className="w-14 h-14 rounded-full gold-gradient flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300">
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-3">
+          <div className="w-14 h-14 rounded-full gold-gradient flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300 shadow-lg">
             <Play size={24} className="text-primary-foreground ml-1" />
           </div>
-          <h3 className="font-display font-bold text-lg">{item.title}</h3>
+          <h3 className="font-display font-bold text-lg text-white text-center drop-shadow-lg">{item.title}</h3>
           <div className="flex items-center gap-2 mt-2">
-            <span className="text-xs text-primary font-medium">{item.category}</span>
-            <span className="text-xs text-muted-foreground">• {item.duration}</span>
+            <span className="text-xs font-semibold gold-text drop-shadow-md">{item.category}</span>
+            <span className="text-xs text-white/80 font-medium drop-shadow-md">• {item.duration}</span>
           </div>
         </div>
       )}
