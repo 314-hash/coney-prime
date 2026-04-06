@@ -101,7 +101,7 @@ const HeroSection = () => {
           </Link>
           <Link
             to="/contact"
-            className="bg-[hsl(340_20%_92%)] border border-[hsl(340_30%_80%/0.4)] text-foreground px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 hover:bg-[hsl(340_22%_88%)] hover:border-[hsl(340_30%_70%/0.5)] hover:shadow-lg inline-flex items-center justify-center btn-press"
+            className="border-2 border-accent text-primary px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-accent/20 inline-flex items-center justify-center btn-press bg-transparent"
           >
             Book a Free Consultation
           </Link>
