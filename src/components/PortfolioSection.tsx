@@ -1,7 +1,8 @@
 import { useRef, useState, useCallback } from "react";
-import { Play, Pause } from "lucide-react";
+import { Play, Pause, X } from "lucide-react";
 import { pauseForVideo, resumeAfterVideo } from "@/hooks/useBackgroundMusic";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 const portfolioItems = [
   { title: "E-Commerce Brand Launch", category: "AI Video Ad", video: "/videos/ecommerce-brand.mp4" },
@@ -14,58 +15,107 @@ const portfolioItems = [
   { title: "Healthcare / Clinic Promo", category: "AI Video Ad", video: "" },
 ];
 
-const PortfolioCard = ({ item }: { item: typeof portfolioItems[0] }) => {
+const PortfolioCard = ({ item, onOpen }: { item: typeof portfolioItems[0]; onOpen: () => void }) => {
+  return (
+    <div
+      className="group relative rounded-xl overflow-hidden border border-border bg-secondary cursor-pointer hover:gold-border card-hover transition-all duration-500 max-w-[220px] mx-auto w-full"
+      style={{ aspectRatio: "9/16" }}
+      onClick={onOpen}
+    >
+      {item.video && (
+        <video src={item.video} className="absolute inset-0 w-full h-full object-cover" playsInline muted />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/80" />
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-3">
+        <div className="w-14 h-14 rounded-full gold-gradient flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+          <Play size={24} className="text-primary-foreground ml-1" />
+        </div>
+        <h3 className="font-display font-bold text-lg text-white text-center drop-shadow-lg">{item.title}</h3>
+        <div className="flex items-center gap-2 mt-2">
+          <span className="text-xs font-semibold gold-text drop-shadow-md">{item.category}</span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const ReelsModal = ({ item, open, onClose }: { item: typeof portfolioItems[0] | null; open: boolean; onClose: () => void }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
-  const handlePlay = useCallback(() => {
+  const togglePlay = useCallback(() => {
     const video = videoRef.current;
-    if (!video || !item.video) return;
+    if (!video) return;
     if (playing) {
       video.pause();
       resumeAfterVideo();
       setPlaying(false);
     } else {
-      document.querySelectorAll("video").forEach((v) => { if (v !== video) v.pause(); });
       pauseForVideo();
       video.play().catch(() => {});
       setPlaying(true);
     }
-  }, [playing, item.video]);
+  }, [playing]);
 
   const handleEnded = useCallback(() => {
     setPlaying(false);
     resumeAfterVideo();
   }, []);
 
+  const handleOpenChange = (isOpen: boolean) => {
+    if (!isOpen) {
+      videoRef.current?.pause();
+      resumeAfterVideo();
+      setPlaying(false);
+      onClose();
+    }
+  };
+
   return (
-    <div
-      className="group relative rounded-xl overflow-hidden border border-border bg-secondary cursor-pointer hover:gold-border card-hover transition-all duration-500 max-w-[220px] mx-auto w-full"
-      style={{ aspectRatio: "9/16" }}
-      onClick={handlePlay}
-    >
-      {item.video && (
-        <video ref={videoRef} src={item.video} className="absolute inset-0 w-full h-full object-cover" playsInline onEnded={handleEnded} />
-      )}
-      {!playing && <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/80" />}
-      {!playing && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-3">
-          <div className="w-14 h-14 rounded-full gold-gradient flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-            <Play size={24} className="text-primary-foreground ml-1" />
-          </div>
-          <h3 className="font-display font-bold text-lg text-white text-center drop-shadow-lg">{item.title}</h3>
-          <div className="flex items-center gap-2 mt-2">
-            <span className="text-xs font-semibold gold-text drop-shadow-md">{item.category}</span>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <DialogContent className="p-0 border-none bg-transparent shadow-none max-w-none w-auto [&>button]:hidden">
+        <div className="flex items-center justify-center min-h-[80vh]">
+          <div className="relative rounded-2xl overflow-hidden bg-black shadow-2xl" style={{ width: "min(360px, 90vw)", aspectRatio: "9/16" }}>
+            {item?.video && (
+              <video
+                ref={videoRef}
+                src={item.video}
+                className="absolute inset-0 w-full h-full object-cover"
+                playsInline
+                onEnded={handleEnded}
+                onClick={togglePlay}
+                autoPlay
+                onPlay={() => { pauseForVideo(); setPlaying(true); }}
+              />
+            )}
+            {!playing && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black/30 cursor-pointer" onClick={togglePlay}>
+                <div className="w-16 h-16 rounded-full gold-gradient flex items-center justify-center shadow-lg">
+                  <Play size={28} className="text-primary-foreground ml-1" />
+                </div>
+              </div>
+            )}
+            <button
+              onClick={(e) => { e.stopPropagation(); handleOpenChange(false); }}
+              className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/60 flex items-center justify-center text-white hover:bg-black/80 transition-colors"
+            >
+              <X size={18} />
+            </button>
+            <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
+              <h3 className="font-display font-bold text-lg text-white">{item?.title}</h3>
+              <span className="text-sm gold-text font-semibold">{item?.category}</span>
+            </div>
           </div>
         </div>
-      )}
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 
 const PortfolioSection = () => {
   const { ref: headerRef, visible: headerVisible } = useScrollReveal();
   const { ref: gridRef, visible: gridVisible } = useScrollReveal(0.05);
+  const [selectedItem, setSelectedItem] = useState<typeof portfolioItems[0] | null>(null);
 
   return (
     <section id="portfolio" className="section-padding bg-card/50 relative z-10">
@@ -82,10 +132,12 @@ const PortfolioSection = () => {
 
         <div ref={gridRef} className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 stagger-children ${gridVisible ? "visible" : ""}`}>
           {portfolioItems.map((item) => (
-            <PortfolioCard key={item.title} item={item} />
+            <PortfolioCard key={item.title} item={item} onOpen={() => item.video && setSelectedItem(item)} />
           ))}
         </div>
       </div>
+
+      <ReelsModal item={selectedItem} open={!!selectedItem} onClose={() => setSelectedItem(null)} />
     </section>
   );
 };
