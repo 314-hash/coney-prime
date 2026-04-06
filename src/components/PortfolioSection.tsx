@@ -12,7 +12,7 @@ const portfolioItems = [
   { title: "Fitness Brand Story", category: "Social Media", video: "/videos/fitness-brand.mp4" },
   { title: "Car Dealer", category: "AI Video Ad", video: "/videos/car-dealer.mp4" },
   { title: "AI Clone/Spokesmodel", category: "AI Video Ad", video: "/videos/ai-clone.mp4" },
-  { title: "Healthcare / Clinic Promo", category: "AI Video Ad", video: "" },
+  { title: "Healthcare / Clinic Promo", category: "AI Video Ad", video: "/videos/healthcare-clinic.mp4" },
 ];
 
 const PortfolioCard = ({ item, onOpen }: { item: typeof portfolioItems[0]; onOpen: () => void }) => {
