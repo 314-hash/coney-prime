@@ -36,7 +36,7 @@ const ServicesSection = () => {
           <span className="text-primary text-sm font-semibold tracking-wider uppercase">Our Services</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-4">
             Everything You Need to{" "}
-            <span className="gold-text">Dominate</span>
+            <span className="animated-gold-text">Dominate</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
             From AI video ads to full brand identity, we help your business to scale.
@@ -47,16 +47,22 @@ const ServicesSection = () => {
           {services.map((service) => (
             <div
               key={service.title}
-              className="group p-8 rounded-2xl border border-border bg-card hover:gold-border hover:gold-glow card-hover transition-all duration-500 flex flex-col"
+              className="group p-8 rounded-2xl border border-border bg-card hover:gold-border hover:gold-glow card-hover transition-all duration-500 flex flex-col overflow-hidden"
             >
               {"image" in service && service.image ? (
-                <img src={service.image} alt={service.title} className="w-full rounded-xl mb-6 object-cover" />
+                <div className="overflow-hidden rounded-xl mb-6">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
               ) : (
-                <div className="w-14 h-14 rounded-xl gold-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-14 h-14 rounded-xl gold-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500 group-hover:shadow-lg group-hover:shadow-accent/20">
                   <service.icon size={24} className="text-primary-foreground" />
                 </div>
               )}
-              <h3 className="text-xl font-display font-bold mb-3">{service.title}</h3>
+              <h3 className="text-xl font-display font-bold mb-3 transition-colors duration-300 group-hover:text-accent">{service.title}</h3>
               <p className="text-muted-foreground leading-relaxed">{service.description}</p>
             </div>
           ))}

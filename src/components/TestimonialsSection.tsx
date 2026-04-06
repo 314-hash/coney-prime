@@ -24,7 +24,7 @@ const TestimonialsSection = () => {
         <div ref={headerRef} className={`text-center mb-16 reveal ${headerVisible ? "visible" : ""}`}>
           <span className="text-primary text-sm font-semibold tracking-wider uppercase">Testimonials</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-4">
-            Trusted by <span className="gold-text">Leaders</span>
+            Trusted by <span className="animated-gold-text">Leaders</span>
           </h2>
         </div>
 
@@ -32,17 +32,17 @@ const TestimonialsSection = () => {
           {testimonials.map((t) => (
             <div
               key={t.name}
-              className="p-8 rounded-2xl border border-border bg-card hover:gold-border card-hover transition-all duration-500"
+              className="group p-8 rounded-2xl border border-border bg-card hover:gold-border card-hover transition-all duration-500"
             >
-              <Quote size={32} className="text-primary/30 mb-4" />
+              <Quote size={32} className="text-primary/30 mb-4 transition-all duration-500 group-hover:text-accent/60 group-hover:scale-110" />
               <p className="text-muted-foreground leading-relaxed mb-6">"{t.quote}"</p>
               <div className="flex items-center gap-1 mb-4">
                 {[...Array(5)].map((_, j) => (
-                  <Star key={j} size={14} className="text-primary fill-primary" />
+                  <Star key={j} size={14} className="text-primary fill-primary transition-transform duration-300" style={{ transitionDelay: `${j * 0.05}s` }} />
                 ))}
               </div>
               <div>
-                <div className="font-semibold">{t.name}</div>
+                <div className="font-semibold transition-colors duration-300 group-hover:text-accent">{t.name}</div>
                 <div className="text-sm text-muted-foreground">{t.role}</div>
               </div>
             </div>

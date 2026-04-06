@@ -23,11 +23,11 @@ const PortfolioCard = ({ item, onOpen }: { item: typeof portfolioItems[0]; onOpe
       onClick={onOpen}
     >
       {item.video && (
-        <video src={item.video} className="absolute inset-0 w-full h-full object-cover" playsInline muted />
+        <video src={item.video} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" playsInline muted />
       )}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/80 transition-opacity duration-500 group-hover:from-black/10 group-hover:via-black/30 group-hover:to-black/70" />
       <div className="absolute inset-0 flex flex-col items-center justify-center px-3">
-        <div className="w-14 h-14 rounded-full gold-gradient flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+        <div className="w-14 h-14 rounded-full gold-gradient flex items-center justify-center mb-3 transition-all duration-500 group-hover:scale-125 group-hover:shadow-xl group-hover:shadow-accent/30 shadow-lg">
           <Play size={24} className="text-primary-foreground ml-1" />
         </div>
         <h3 className="font-display font-bold text-lg text-white text-center drop-shadow-lg">{item.title}</h3>
@@ -89,15 +89,15 @@ const ReelsModal = ({ item, open, onClose }: { item: typeof portfolioItems[0] | 
               />
             )}
             {!playing && (
-              <div className="absolute inset-0 flex items-center justify-center bg-black/30 cursor-pointer" onClick={togglePlay}>
-                <div className="w-16 h-16 rounded-full gold-gradient flex items-center justify-center shadow-lg">
+              <div className="absolute inset-0 flex items-center justify-center bg-black/30 cursor-pointer transition-opacity duration-300" onClick={togglePlay}>
+                <div className="w-16 h-16 rounded-full gold-gradient flex items-center justify-center shadow-lg transition-transform duration-300 hover:scale-110">
                   <Play size={28} className="text-primary-foreground ml-1" />
                 </div>
               </div>
             )}
             <button
               onClick={(e) => { e.stopPropagation(); handleOpenChange(false); }}
-              className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/60 flex items-center justify-center text-white hover:bg-black/80 transition-colors"
+              className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/60 flex items-center justify-center text-white hover:bg-black/80 transition-all duration-300 hover:scale-110"
             >
               <X size={18} />
             </button>
@@ -123,7 +123,7 @@ const PortfolioSection = () => {
         <div ref={headerRef} className={`text-center mb-16 reveal ${headerVisible ? "visible" : ""}`}>
           <span className="text-primary text-sm font-semibold tracking-wider uppercase">Portfolio</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-4">
-            Our <span className="gold-text">Work</span> Speaks
+            Our <span className="animated-gold-text">Work</span> Speaks
           </h2>
           <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
             We help businesses transform their marketing with AI video ads.
