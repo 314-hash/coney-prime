@@ -23,7 +23,7 @@ const ContactForm = () => {
     });
   };
 
-  const inputClass = "w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-foreground";
+  const inputClass = "w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 text-foreground hover:border-primary/50";
 
   return (
     <section id="contact" className="section-padding relative z-10">
@@ -33,7 +33,7 @@ const ContactForm = () => {
             <span className="text-primary text-sm font-semibold tracking-wider uppercase">Contact Us</span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-4">
               Let's Build Something{" "}
-              <span className="gold-text">Incredible</span>
+              <span className="animated-gold-text">Incredible</span>
             </h2>
             <p className="text-muted-foreground mt-6 leading-relaxed">
               Ready to transform your marketing with AI video ads? Get in touch and let's discuss how we can help your business grow.
@@ -142,8 +142,8 @@ const ContactForm = () => {
             </div>
 
             <button type="submit"
-              className="w-full gold-gradient text-primary-foreground py-4 rounded-lg font-semibold transition-transform duration-200 hover:scale-[1.02] flex items-center justify-center gap-2">
-              Send Message <Send size={18} />
+              className="w-full gold-gradient text-primary-foreground py-4 rounded-lg font-semibold transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-accent/20 flex items-center justify-center gap-2 btn-press group">
+              Send Message <Send size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </form>
         </div>

@@ -8,38 +8,27 @@
   :root {
     --background: 0 0% 98%;
     --foreground: 150 30% 12%;
-
     --card: 0 0% 100%;
     --card-foreground: 150 30% 12%;
-
     --popover: 0 0% 100%;
     --popover-foreground: 150 30% 12%;
-
     --primary: 150 40% 22%;
     --primary-foreground: 0 0% 100%;
-
     --secondary: 45 10% 93%;
     --secondary-foreground: 150 30% 15%;
-
     --muted: 45 5% 90%;
     --muted-foreground: 150 10% 45%;
-
     --accent: 43 74% 49%;
     --accent-foreground: 0 0% 100%;
-
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
-
     --border: 45 10% 88%;
     --input: 45 10% 88%;
     --ring: 150 40% 22%;
-
     --radius: 0.5rem;
-
     --gold: 43 74% 49%;
     --gold-light: 43 80% 60%;
     --gold-dark: 43 70% 35%;
-
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 150 30% 12%;
     --sidebar-primary: 150 40% 22%;
@@ -53,36 +42,26 @@
   .dark {
     --background: 150 20% 8%;
     --foreground: 45 20% 92%;
-
     --card: 150 18% 11%;
     --card-foreground: 45 20% 92%;
-
     --popover: 150 18% 11%;
     --popover-foreground: 45 20% 92%;
-
     --primary: 150 35% 35%;
     --primary-foreground: 0 0% 100%;
-
     --secondary: 150 15% 16%;
     --secondary-foreground: 45 20% 85%;
-
     --muted: 150 12% 18%;
     --muted-foreground: 45 10% 55%;
-
     --accent: 43 74% 49%;
     --accent-foreground: 0 0% 100%;
-
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 100%;
-
     --border: 150 12% 18%;
     --input: 150 12% 18%;
     --ring: 150 35% 35%;
-
     --gold: 43 74% 49%;
     --gold-light: 43 80% 60%;
     --gold-dark: 43 70% 40%;
-
     --sidebar-background: 150 18% 11%;
     --sidebar-foreground: 45 20% 92%;
     --sidebar-primary: 150 35% 35%;
@@ -98,11 +77,9 @@
   * {
     @apply border-border;
   }
-
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
-
   h1, h2, h3, h4 {
     font-family: 'Playfair Display', serif;
   }
@@ -112,32 +89,29 @@
   .gold-gradient {
     background: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 80% 60%));
   }
-
   .gold-text {
     background: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 80% 60%));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-
   .gold-border {
     border-color: hsl(43 74% 49% / 0.3);
   }
-
   .glass {
     background: hsl(var(--background) / 0.85);
     backdrop-filter: blur(20px);
     border: 1px solid hsl(var(--border));
   }
-
   .gold-glow {
     box-shadow: 0 0 30px hsl(43 74% 49% / 0.15);
   }
-
   .section-padding {
     @apply px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24;
   }
 }
+
+/* ===== Keyframes ===== */
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
@@ -179,13 +153,34 @@
   100% { transform: rotate(360deg); }
 }
 
-/* Scroll reveal animation classes */
+@keyframes gentle-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes text-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes border-glow {
+  0%, 100% { border-color: hsl(43 74% 49% / 0.2); }
+  50% { border-color: hsl(43 74% 49% / 0.5); }
+}
+
+@keyframes subtle-rotate {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(1deg) scale(1.01); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+/* ===== Scroll Reveal ===== */
+
 .reveal {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
@@ -196,7 +191,6 @@
   transform: translateX(-40px);
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 .reveal-left.visible {
   opacity: 1;
   transform: translateX(0);
@@ -207,7 +201,6 @@
   transform: translateX(40px);
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 .reveal-right.visible {
   opacity: 1;
   transform: translateX(0);
@@ -218,19 +211,18 @@
   transform: scale(0.9);
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 .reveal-scale.visible {
   opacity: 1;
   transform: scale(1);
 }
 
-/* Stagger children */
+/* ===== Stagger Children ===== */
+
 .stagger-children > * {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 .stagger-children.visible > *:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
 .stagger-children.visible > *:nth-child(2) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
 .stagger-children.visible > *:nth-child(3) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
@@ -242,16 +234,55 @@
 .stagger-children.visible > *:nth-child(9) { transition-delay: 0.45s; opacity: 1; transform: translateY(0); }
 .stagger-children.visible > *:nth-child(10) { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
 
-/* Enhanced card hover */
-.card-hover {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
-}
+/* ===== Card & Interactive Hover ===== */
 
+.card-hover {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
 .card-hover:hover {
   transform: translateY(-6px);
   box-shadow: 0 20px 40px -15px hsl(43 74% 49% / 0.15);
 }
-
 .dark .card-hover:hover {
   box-shadow: 0 20px 40px -15px hsl(43 74% 49% / 0.25);
+}
+
+/* Gentle bounce for icons */
+.icon-float {
+  animation: gentle-bounce 3s ease-in-out infinite;
+}
+
+/* Animated shimmering gold text */
+.animated-gold-text {
+  background: linear-gradient(90deg, hsl(43 74% 49%), hsl(43 80% 65%), hsl(43 74% 49%));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: text-shimmer 4s ease-in-out infinite;
+}
+
+/* Glow border pulse */
+.glow-border {
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+/* Counter hover */
+.counter-animate {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.counter-animate:hover {
+  transform: scale(1.1);
+}
+
+/* Smooth focus states */
+input:focus, select:focus, textarea:focus {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Button press */
+.btn-press:active {
+  transform: scale(0.97);
+  transition: transform 0.1s ease;
 }
