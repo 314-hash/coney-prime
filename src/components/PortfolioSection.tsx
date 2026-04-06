@@ -1,5 +1,5 @@
 import { useRef, useState, useCallback } from "react";
-import { Play, Pause, X } from "lucide-react";
+import { Play, X } from "lucide-react";
 import { pauseForVideo, resumeAfterVideo } from "@/hooks/useBackgroundMusic";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -15,25 +15,55 @@ const portfolioItems = [
   { title: "Healthcare / Clinic Promo", category: "AI Video Ad", video: "/videos/healthcare-clinic.mp4" },
 ];
 
+const categories = ["All", ...Array.from(new Set(portfolioItems.map((i) => i.category)))];
+
 const PortfolioCard = ({ item, onOpen }: { item: typeof portfolioItems[0]; onOpen: () => void }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const handleMouseEnter = () => {
+    const vid = videoRef.current;
+    if (vid) {
+      vid.currentTime = 0;
+      vid.play().catch(() => {});
+    }
+  };
+
+  const handleMouseLeave = () => {
+    const vid = videoRef.current;
+    if (vid) {
+      vid.pause();
+      vid.currentTime = 0;
+    }
+  };
+
   return (
     <div
-      className="group relative rounded-xl overflow-hidden border border-border bg-secondary cursor-pointer hover:gold-border card-hover transition-all duration-500 max-w-[220px] mx-auto w-full"
+      className="group relative rounded-2xl overflow-hidden border border-border bg-secondary cursor-pointer transition-all duration-350 max-w-[230px] mx-auto w-full hover:scale-105 hover:shadow-[0_0_30px_hsl(var(--accent)/0.4)]"
       style={{ aspectRatio: "9/16" }}
       onClick={onOpen}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
     >
       {item.video && (
-        <video src={item.video} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" playsInline muted />
+        <video
+          ref={videoRef}
+          src={item.video}
+          className="absolute inset-0 w-full h-full object-cover"
+          playsInline
+          muted
+          loop
+          preload="none"
+        />
       )}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/80 transition-opacity duration-500 group-hover:from-black/10 group-hover:via-black/30 group-hover:to-black/70" />
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-3">
-        <div className="w-14 h-14 rounded-full gold-gradient flex items-center justify-center mb-3 transition-all duration-500 group-hover:scale-125 group-hover:shadow-xl group-hover:shadow-accent/30 shadow-lg">
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="w-14 h-14 rounded-full gold-gradient flex items-center justify-center transition-transform duration-300 group-hover:scale-125 shadow-lg">
           <Play size={24} className="text-primary-foreground ml-1" />
         </div>
-        <h3 className="font-display font-bold text-lg text-white text-center drop-shadow-lg">{item.title}</h3>
-        <div className="flex items-center gap-2 mt-2">
-          <span className="text-xs font-semibold gold-text drop-shadow-md">{item.category}</span>
-        </div>
+      </div>
+      <div className="absolute bottom-4 left-4 right-4">
+        <h3 className="font-display font-bold text-lg text-white drop-shadow-lg">{item.title}</h3>
+        <span className="text-sm gold-text font-semibold drop-shadow-md">{item.category}</span>
       </div>
     </div>
   );
@@ -116,22 +146,44 @@ const PortfolioSection = () => {
   const { ref: headerRef, visible: headerVisible } = useScrollReveal();
   const { ref: gridRef, visible: gridVisible } = useScrollReveal(0.05);
   const [selectedItem, setSelectedItem] = useState<typeof portfolioItems[0] | null>(null);
+  const [activeFilter, setActiveFilter] = useState("All");
+
+  const filteredItems = activeFilter === "All"
+    ? portfolioItems
+    : portfolioItems.filter((item) => item.category === activeFilter);
 
   return (
     <section id="portfolio" className="section-padding bg-card/50 relative z-10">
       <div className="max-w-7xl mx-auto">
-        <div ref={headerRef} className={`text-center mb-16 reveal ${headerVisible ? "visible" : ""}`}>
+        <div ref={headerRef} className={`text-center mb-10 reveal ${headerVisible ? "visible" : ""}`}>
           <span className="text-primary text-sm font-semibold tracking-wider uppercase">Portfolio</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mt-4">
-            Our <span className="animated-gold-text">Work</span> Speaks
+            Our <span className="animated-gold-text">Video Portfolio</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
             We help businesses transform their marketing with AI video ads.
           </p>
         </div>
 
-        <div ref={gridRef} className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 stagger-children ${gridVisible ? "visible" : ""}`}>
-          {portfolioItems.map((item) => (
+        {/* Filters */}
+        <div className="flex justify-center gap-2 mb-10 flex-wrap">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveFilter(cat)}
+              className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 border ${
+                activeFilter === cat
+                  ? "bg-accent text-accent-foreground border-accent shadow-lg shadow-accent/30"
+                  : "bg-secondary text-secondary-foreground border-border hover:border-accent/50 hover:shadow-md"
+              }`}
+            >
+              {cat.toUpperCase()}
+            </button>
+          ))}
+        </div>
+
+        <div ref={gridRef} className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 stagger-children ${gridVisible ? "visible" : ""}`}>
+          {filteredItems.map((item) => (
             <PortfolioCard key={item.title} item={item} onOpen={() => item.video && setSelectedItem(item)} />
           ))}
         </div>
