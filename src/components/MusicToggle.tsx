@@ -45,7 +45,7 @@ const MusicToggle = () => {
   return (
     <button
       onClick={handleToggle}
-      className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-background/80 backdrop-blur-sm border border-accent/30 text-foreground hover:bg-background transition-all duration-300 shadow-lg"
+      className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-background/80 backdrop-blur-sm border border-border text-muted-foreground hover:text-foreground hover:bg-background/90 transition-all duration-300 shadow-md hover:shadow-lg"
       aria-label={playing ? "Mute music" : "Unmute music"}
     >
       {playing ? <Volume2 size={20} /> : <VolumeX size={20} />}
