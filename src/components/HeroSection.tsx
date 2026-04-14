@@ -1,82 +1,19 @@
-import { useRef, useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Play } from "lucide-react";
+import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [showContent, setShowContent] = useState(false);
-  const [videoSupported, setVideoSupported] = useState(true);
-  const fadeTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
-
-  const fadeInContent = useCallback(() => setShowContent(true), []);
-  const fadeOutContent = useCallback(() => setShowContent(false), []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const handleEnded = () => {
-      fadeInContent();
-      fadeTimeoutRef.current = setTimeout(() => {
-        fadeOutContent();
-        setTimeout(() => {
-          video.play().catch(() => {});
-        }, 1000);
-      }, 3000);
-    };
-
-    const handlePlay = () => {};
-
-    const handleError = () => {
-      setVideoSupported(false);
-      setShowContent(true);
-    };
-
-    video.addEventListener("ended", handleEnded);
-    video.addEventListener("play", handlePlay);
-    video.addEventListener("error", handleError);
-
-    video.play().catch(() => {
-      setVideoSupported(false);
-      setShowContent(true);
-    });
-
-    return () => {
-      video.removeEventListener("ended", handleEnded);
-      video.removeEventListener("play", handlePlay);
-      video.removeEventListener("error", handleError);
-      if (fadeTimeoutRef.current) clearTimeout(fadeTimeoutRef.current);
-    };
-  }, [fadeInContent, fadeOutContent]);
-
   return (
-    <section className="relative min-h-screen flex items-end justify-center overflow-hidden bg-background">
-      {videoSupported ? (
-        <video
-          ref={videoRef}
-          muted
-          playsInline
-          preload="auto"
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
-      ) : (
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-accent/10" />
-      )}
-
-      <div
-        className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent transition-opacity duration-1000"
-        style={{ opacity: showContent ? 1 : 0 }}
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
+      <img
+        src={heroBg}
+        alt="Coney Prime - Performance Ads Powered by AI"
+        className="absolute inset-0 w-full h-full object-cover"
       />
 
-      <div
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-12 sm:pb-16 transition-all duration-1000 ease-out"
-        style={{
-          opacity: showContent ? 1 : 0,
-          transform: showContent ? "translateY(0)" : "translateY(30px)",
-        }}
-      >
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 mb-6 glow-border">
           <Play size={14} className="text-accent fill-accent" />
           <span className="text-sm text-muted-foreground">AI-Powered Video Marketing</span>
@@ -101,9 +38,16 @@ const HeroSection = () => {
           </Link>
           <Link
             to="/contact"
-            className="border-2 border-accent text-primary px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:scale-105 hover:shadow-xl hover:shadow-accent/30 inline-flex items-center justify-center btn-press bg-transparent"
+            className="group relative border-2 border-accent text-primary px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-500 hover:scale-105 hover:shadow-xl hover:shadow-accent/30 inline-flex items-center justify-center btn-press bg-transparent overflow-hidden"
+            style={{
+              color: 'hsl(150 40% 22%)',
+              WebkitTextStroke: '0.5px hsl(43 74% 49%)',
+            }}
           >
-            Book a Free Consultation
+            <span className="absolute inset-0 bg-accent transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out" />
+            <span className="relative z-10 group-hover:text-accent-foreground transition-colors duration-500" style={{ WebkitTextStroke: 'unset' }}>
+              Book a Free Consultation
+            </span>
           </Link>
         </div>
 
